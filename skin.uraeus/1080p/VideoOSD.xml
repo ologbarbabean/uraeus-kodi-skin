@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">602</defaultcontrol>
+	<include>WindowFade</include>
+	<controls>
+		<control type="image">
+			<left>0</left><right>0</right><bottom>0</bottom><height>460</height>
+			<texture colordiffuse="shade">x1/grad_down.png</texture>
+		</control>
+		<control type="image">
+			<left>0</left><top>0</top><right>0</right><height>240</height>
+			<texture colordiffuse="shade">x1/grad_up.png</texture>
+		</control>
+		<include>PlayerTitle</include>
+		<!-- Touch: leave the player back to the menus (video keeps playing) -->
+		<control type="button" id="699">
+			<left>24</left><top>40</top><width>60</width><height>60</height>
+			<texturenofocus colordiffuse="text">x1/icons/back.png</texturenofocus>
+			<texturefocus colordiffuse="accent">x1/icons/back.png</texturefocus>
+			<onclick>Dialog.Close(videoosd)</onclick>
+			<onclick>Action(Fullscreen)</onclick>
+			<visible>Skin.HasSetting(touch_mode)</visible>
+		</control>
+		<include>PlayerProgress</include>
+		<control type="grouplist" id="200">
+			<left>104</left><top>936</top><width>900</width><height>88</height>
+			<orientation>horizontal</orientation><itemgap>16</itemgap>
+			<onright>201</onright>
+				<control type="button" id="600"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/prev.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/prev.png</texturefocus><onclick>PlayerControl(Previous)</onclick><visible>true</visible></control>
+				<control type="button" id="601"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/rewind.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/rewind.png</texturefocus><onclick condition="Player.Paused">PlayerControl(Play)</onclick><onclick condition="!Player.Paused">PlayerControl(Rewind)</onclick><visible>true</visible></control>
+				<control type="togglebutton" id="602"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/pause.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/pause.png</texturefocus><alttexturenofocus colordiffuse="text">x1/icons/play.png</alttexturenofocus><alttexturefocus colordiffuse="accent">x1/icons/play.png</alttexturefocus><usealttexture>Player.Paused | Player.Forwarding | Player.Rewinding</usealttexture><onclick>PlayerControl(Play)</onclick><visible>true</visible></control>
+				<control type="button" id="603"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/stop.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/stop.png</texturefocus><onclick>PlayerControl(Stop)</onclick><visible>true</visible></control>
+				<control type="button" id="604"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/forward.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/forward.png</texturefocus><onclick condition="Player.Paused">PlayerControl(Play)</onclick><onclick condition="!Player.Paused">PlayerControl(Forward)</onclick><visible>true</visible></control>
+				<control type="button" id="605"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/next.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/next.png</texturefocus><onclick>PlayerControl(Next)</onclick><visible>true</visible></control>
+		</control>
+		<control type="grouplist" id="201">
+			<right>104</right><top>936</top><width>900</width><height>88</height>
+			<orientation>horizontal</orientation><itemgap>16</itemgap><align>right</align>
+			<onleft>200</onleft>
+				<control type="button" id="610"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/subtitles.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/subtitles.png</texturefocus><onclick>ActivateWindow(osdsubtitlesettings)</onclick><visible>true</visible></control>
+				<control type="button" id="611"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/audio.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/audio.png</texturefocus><onclick>ActivateWindow(osdaudiosettings)</onclick><visible>true</visible></control>
+				<control type="button" id="612"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/video.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/video.png</texturefocus><onclick>ActivateWindow(osdvideosettings)</onclick><visible>true</visible></control>
+				<control type="button" id="613"><width>88</width><height>88</height><texturenofocus colordiffuse="text">x1/icons/info.png</texturenofocus><texturefocus colordiffuse="accent">x1/icons/info.png</texturefocus><onclick>ActivateWindow(playerprocessinfo)</onclick><visible>true</visible></control>
+		</control>
+	</controls>
+</window>

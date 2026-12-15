@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Background progress (library scans, downloads) -->
+<window>
+	<zorder>1</zorder>
+	<controls>
+		<control type="group">
+			<right>48</right><bottom>48</bottom><width>640</width><height>130</height>
+			<control type="image">
+				<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+				<texture border="16" colordiffuse="panel">x1/round.png</texture>
+			</control>
+			<control type="label" id="30">
+				<left>24</left><top>14</top><right>24</right><height>40</height>
+				<font>body_bold</font>
+			</control>
+			<control type="label" id="31">
+				<left>24</left><top>52</top><right>24</right><height>36</height>
+				<font>small</font><textcolor>text_dim</textcolor>
+			</control>
+			<control type="progress" id="32">
+				<left>24</left><top>100</top><right>24</right><height>8</height>
+			</control>
+		</control>
+	</controls>
+</window>

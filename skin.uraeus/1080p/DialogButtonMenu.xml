@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Power menu -->
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<include>DialogZoom</include>
+	<controls>
+		<include content="DialogFrame">
+			<param name="w" value="560"/>
+			<param name="h" value="560"/>
+			<control type="label">
+				<left>48</left><top>28</top><right>48</right><height>64</height>
+				<font>title</font><label>$LOCALIZE[33060]</label>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>48</left><top>112</top><right>48</right><height>420</height>
+				<itemgap>12</itemgap>
+				<control type="button" id="9001"><width>464</width><label>$LOCALIZE[13012]</label><onclick>Quit()</onclick><visible>System.ShowExitButton</visible></control>
+				<control type="button" id="9002"><width>464</width><label>$LOCALIZE[13016]</label><onclick>Powerdown()</onclick><visible>System.CanPowerDown</visible></control>
+				<control type="button" id="9003"><width>464</width><label>$LOCALIZE[13011]</label><onclick>Suspend()</onclick><visible>System.CanSuspend</visible></control>
+				<control type="button" id="9004"><width>464</width><label>$LOCALIZE[13013]</label><onclick>Reset()</onclick><visible>System.CanReboot</visible></control>
+				<control type="button" id="9005"><width>464</width><label>Reload skin</label><onclick>ReloadSkin()</onclick></control>
+			</control>
+		</include>
+	</controls>
+</window>

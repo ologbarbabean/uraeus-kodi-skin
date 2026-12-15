@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>64</width><height>64</height>
+			<visible>Player.Caching</visible>
+			<include>BusySpinner</include>
+		</control>
+		<control type="label">
+			<centerleft>50%</centerleft><top>600</top><width>600</width><height>40</height>
+			<align>center</align><font>small</font>
+			<label>$INFO[Player.CacheLevel,Buffering ,%]</label>
+			<visible>Player.Caching</visible>
+		</control>
+		<!-- Kodi uses these ids for on-screen messages (e.g. "Delay", "Zoom") -->
+		<control type="label" id="10"><left>104</left><top>48</top><width>1200</width><height>44</height></control>
+		<control type="label" id="11"><left>104</left><top>92</top><width>1200</width><height>44</height></control>
+		<control type="label" id="12"><left>104</left><top>136</top><width>1200</width><height>44</height></control>
+	</controls>
+</window>

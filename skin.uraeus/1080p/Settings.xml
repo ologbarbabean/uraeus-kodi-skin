@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<include>WindowFade</include>
+	<controls>
+		<include>Background</include>
+		<control type="label">
+			<left>104</left><top>48</top><width>1200</width><height>64</height>
+			<font>large</font><label>$LOCALIZE[5]</label>
+		</control>
+		<include>Clock</include>
+		<control type="grouplist" id="9000">
+			<left>104</left><top>160</top><width>560</width><height>880</height>
+			<itemgap>8</itemgap>
+			<include content="ActionButton"><param name="id" value="9001"/><param name="label" value="Uraeus"/><param name="onclick" value="Addon.OpenSettings(plugin.video.uraeus)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9002"/><param name="label" value="Skin"/><param name="onclick" value="ActivateWindow(SkinSettings)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9003"/><param name="label" value="Player"/><param name="onclick" value="ActivateWindow(PlayerSettings)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9004"/><param name="label" value="Media"/><param name="onclick" value="ActivateWindow(MediaSettings)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9005"/><param name="label" value="Interface"/><param name="onclick" value="ActivateWindow(InterfaceSettings)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9006"/><param name="label" value="System"/><param name="onclick" value="ActivateWindow(SystemSettings)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9007"/><param name="label" value="Services"/><param name="onclick" value="ActivateWindow(ServiceSettings)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9008"/><param name="label" value="Add-ons"/><param name="onclick" value="ActivateWindow(AddonBrowser)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9009"/><param name="label" value="File manager"/><param name="onclick" value="ActivateWindow(FileManager)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9010"/><param name="label" value="System info"/><param name="onclick" value="ActivateWindow(SystemInfo)"/><param name="width" value="560"/></include>
+			<include content="ActionButton"><param name="id" value="9011"/><param name="label" value="Event log"/><param name="onclick" value="ActivateWindow(EventLog)"/><param name="width" value="560"/></include>
+		</control>
+		<control type="textbox">
+			<left>760</left><top>170</top><width>1000</width><height>500</height>
+			<font>body</font>
+			<label>Uraeus shell v$INFO[System.AddonVersion(skin.uraeus)][CR]Kodi $INFO[System.BuildVersion][CR][CR]This product uses the TMDB API but is not endorsed or certified by TMDB.</label>
+		</control>
+		<include>TouchBack</include>
+	</controls>
+</window>

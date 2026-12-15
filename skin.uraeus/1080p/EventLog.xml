@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Event log. A media window: list 50; Kodi's buttons 20 (clear), 21 (level), 22 (this level
+     only) sit in the side menu (Left). -->
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<views>50</views>
+	<menucontrol>9000</menucontrol>
+	<include>WindowFade</include>
+	<controls>
+		<include>Background</include>
+		<include content="MediaWindowHeader"><param name="label" value="$LOCALIZE[14111]"/></include>
+		<control type="list" id="50">
+			<left>104</left><top>160</top><width>1712</width><height>860</height>
+			<onleft>9000</onleft><onright>60</onright><pagecontrol>60</pagecontrol>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<viewtype label="535">list</viewtype>
+			<itemlayout height="80">
+					<control type="image">
+						<left>0</left><top>2</top><width>6</width><height>76</height>
+						<texture colordiffuse="accent">x1/white.png</texture>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+					<control type="image">
+						<left>16</left><top>18</top><width>44</width><height>44</height>
+						<texture background="true">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>80</left><top>0</top><right>460</right><height>80</height>
+						<label>$INFO[ListItem.Label]</label>
+						<selectedcolor>accent</selectedcolor>
+					</control>
+					<control type="label">
+						<right>24</right><top>0</top><width>420</width><height>80</height>
+						<align>right</align><font>small</font><textcolor>text_dim</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+					</control>
+			</itemlayout>
+			<focusedlayout height="80">
+					<control type="image">
+						<left>0</left><top>2</top><right>0</right><height>76</height>
+						<texture border="16" colordiffuse="accent">x1/round.png</texture>
+						<visible>Control.HasFocus(50)</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>2</top><width>6</width><height>76</height>
+						<texture colordiffuse="accent">x1/white.png</texture>
+						<visible>ListItem.IsSelected</visible>
+					</control>
+					<control type="image">
+						<left>16</left><top>18</top><width>44</width><height>44</height>
+						<texture background="true">$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>80</left><top>0</top><right>460</right><height>80</height>
+						<label>$INFO[ListItem.Label]</label>
+						<textcolor>focus_text</textcolor><selectedcolor>focus_text</selectedcolor>
+						<visible>Control.HasFocus(50)</visible>
+					</control>
+					<control type="label">
+						<left>80</left><top>0</top><right>460</right><height>80</height>
+						<label>$INFO[ListItem.Label]</label>
+						<selectedcolor>accent</selectedcolor>
+						<visible>!Control.HasFocus(50)</visible>
+					</control>
+					<control type="label">
+						<right>24</right><top>0</top><width>420</width><height>80</height>
+						<align>right</align><font>small</font><textcolor>focus_text</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+						<visible>Control.HasFocus(50)</visible>
+					</control>
+					<control type="label">
+						<right>24</right><top>0</top><width>420</width><height>80</height>
+						<align>right</align><font>small</font><textcolor>text_dim</textcolor>
+						<label>$INFO[ListItem.Label2]</label>
+						<visible>!Control.HasFocus(50)</visible>
+					</control>
+			</focusedlayout>
+		</control>
+		<control type="scrollbar" id="60">
+			<right>40</right><top>160</top><height>860</height><onleft>50</onleft>
+		</control>
+		<control type="group">
+			<left>-520</left><top>0</top><width>520</width><bottom>0</bottom>
+			<animation effect="slide" start="0,0" end="520,0" time="220" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus">Conditional</animation>
+			<control type="image">
+				<left>0</left><top>0</top><width>520</width><bottom>0</bottom>
+				<texture colordiffuse="panel">x1/white.png</texture>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>40</left><top>140</top><width>440</width><height>900</height>
+				<itemgap>8</itemgap>
+				<onright>50</onright><onback>50</onback>
+				<control type="button" id="20"><width>440</width><label>$LOCALIZE[192]</label></control>
+				<control type="button" id="21"><width>440</width></control>
+				<control type="radiobutton" id="22"><width>440</width><label>$LOCALIZE[14117]</label></control>
+			</control>
+		</control>
+		<include>TouchBack</include>
+	</controls>
+</window>

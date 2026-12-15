@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kodi's settings pages (Player, Media, System, ...) -->
+<window>
+	<defaultcontrol always="true">3</defaultcontrol>
+	<include>WindowFade</include>
+	<controls>
+		<include>Background</include>
+		<control type="label" id="2">
+			<left>104</left><top>48</top><width>1200</width><height>64</height>
+			<font>large</font>
+		</control>
+		<include>Clock</include>
+		<control type="grouplist" id="3">
+			<left>104</left><top>160</top><width>440</width><height>760</height>
+			<itemgap>8</itemgap>
+			<onright>5</onright>
+			<ondown>20</ondown>
+		</control>
+		<control type="radiobutton" id="20">
+			<left>104</left><top>940</top><width>440</width>
+			<onup>3</onup><onright>5</onright>
+		</control>
+		<control type="grouplist" id="5">
+			<left>600</left><top>160</top><width>1216</width><height>700</height>
+			<itemgap>8</itemgap>
+			<pagecontrol>60</pagecontrol>
+			<onleft>3</onleft><onright>60</onright>
+		</control>
+			<include content="SettingsTemplates"><param name="width" value="1200"/></include>
+			<control type="button" id="10"><width>440</width></control>
+		<control type="scrollbar" id="60">
+			<left>1840</left><top>160</top><height>700</height>
+			<onleft>5</onleft>
+		</control>
+		<control type="textbox" id="6">
+			<left>600</left><top>880</top><width>1200</width><height>140</height>
+			<font>small</font>
+		</control>
+		<include>TouchBack</include>
+	</controls>
+</window>

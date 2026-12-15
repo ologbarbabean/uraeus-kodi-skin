@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">450</defaultcontrol>
+	<include>DialogZoom</include>
+	<controls>
+		<include content="DialogFrame">
+			<param name="w" value="1400"/>
+			<param name="h" value="900"/>
+			<control type="label" id="411">
+				<left>48</left><top>28</top><right>48</right><height>64</height>
+				<font>title</font>
+			</control>
+			<control type="label" id="412">
+				<left>48</left><top>92</top><right>48</right><height>40</height>
+				<font>small</font><textcolor>text_dim</textcolor>
+			</control>
+			<control type="list" id="450">
+				<left>32</left><top>144</top><right>80</right><bottom>130</bottom>
+				<pagecontrol>60</pagecontrol>
+				<onright>60</onright><ondown>9000</ondown>
+				<itemlayout height="72">
+					<control type="image">
+						<left>16</left><top>12</top><width>48</width><height>48</height>
+						<texture>$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>80</left><top>0</top><right>24</right><height>72</height>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout height="72">
+					<control type="image">
+						<left>0</left><top>2</top><right>0</right><height>68</height>
+						<texture border="16" colordiffuse="accent">x1/round.png</texture>
+						<visible>Control.HasFocus(450)</visible>
+					</control>
+					<control type="image">
+						<left>16</left><top>12</top><width>48</width><height>48</height>
+						<texture>$INFO[ListItem.Icon]</texture><aspectratio>keep</aspectratio>
+					</control>
+					<control type="label">
+						<left>80</left><top>0</top><right>24</right><height>72</height>
+						<label>$INFO[ListItem.Label]</label>
+						<textcolor>focus_text</textcolor><selectedcolor>focus_text</selectedcolor>
+					<visible>Control.HasFocus(450)</visible></control>
+					<control type="label">
+						<left>80</left><top>0</top><right>24</right><height>72</height>
+						<label>$INFO[ListItem.Label]</label>
+						<textcolor>text</textcolor>
+					<visible>!Control.HasFocus(450)</visible></control>
+				</focusedlayout>
+			</control>
+			<control type="panel" id="451">
+				<visible>false</visible>
+				<itemlayout width="1" height="1"/>
+				<focusedlayout width="1" height="1"/>
+			</control>
+			<control type="scrollbar" id="60">
+				<right>40</right><top>144</top><bottom>130</bottom><onleft>450</onleft>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>48</left><bottom>36</bottom><right>48</right><height>72</height>
+				<orientation>horizontal</orientation><align>right</align><itemgap>16</itemgap>
+				<onup>450</onup>
+				<include content="DialogButton"><param name="id" value="413"/><param name="label" value="$LOCALIZE[186]"/></include>
+				<include content="DialogButton"><param name="id" value="414"/><param name="label" value="$LOCALIZE[222]"/></include>
+				<include content="DialogButton"><param name="id" value="415"/><param name="label" value="$LOCALIZE[119]"/></include>
+				<include content="DialogButton"><param name="id" value="416"/><param name="label" value="$LOCALIZE[749]"/></include>
+			</control>
+		</include>
+	</controls>
+</window>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Shared building blocks. Dimension params MUST use one of these names so
+  tools/build.py can scale them for 2160p:
+    x y w h left top width height right bottom gap size
+-->
+<includes>
+	<include file="Defaults.xml"/>
+	<include file="Includes_Home.xml"/>
+	<include file="Includes_Media.xml"/>
+	<include file="Includes_Settings.xml"/>
+	<include file="Includes_Views.xml"/>
+	<include file="Includes_Info.xml"/>
+	<include file="Includes_Player.xml"/>
+
+	<!-- Flat background colour -->
+	<include name="Background">
+		<control type="image">
+			<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+			<texture colordiffuse="bg">x1/white.png</texture>
+		</control>
+	</include>
+
+	<!-- Fanart of whatever is focused, faded into the background -->
+	<include name="FanartBackground">
+		<param name="art" default="$INFO[ListItem.Art(fanart)]"/>
+		<definition>
+			<include>Background</include>
+			<control type="image">
+				<left>480</left><top>0</top><right>0</right><height>810</height>
+				<texture background="true">$PARAM[art]</texture>
+				<aspectratio>scale</aspectratio>
+				<fadetime>300</fadetime>
+			</control>
+			<control type="image">
+				<left>480</left><top>0</top><width>900</width><height>810</height>
+				<texture colordiffuse="bg">x1/grad_left.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left><top>0</top><width>480</width><bottom>0</bottom>
+				<texture colordiffuse="bg">x1/white.png</texture>
+			</control>
+			<control type="image">
+				<left>480</left><top>450</top><right>0</right><height>360</height>
+				<texture colordiffuse="bg">x1/grad_down.png</texture>
+			</control>
+			<!-- keeps the top menu and clock readable over bright fanart -->
+			<control type="image">
+				<left>480</left><top>0</top><right>0</right><height>220</height>
+				<texture colordiffuse="bg">x1/grad_up.png</texture>
+			</control>
+			<control type="image">
+				<left>480</left><top>810</top><right>0</right><bottom>0</bottom>
+				<texture colordiffuse="bg">x1/white.png</texture>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Touch mode: on-screen Back button (remotes have a Back key, touchscreens don't) -->
+	<include name="TouchBack">
+		<control type="button" id="9099">
+			<left>24</left><top>34</top><width>60</width><height>60</height>
+			<texturenofocus colordiffuse="text">x1/icons/back.png</texturenofocus>
+			<texturefocus colordiffuse="accent">x1/icons/back.png</texturefocus>
+			<onclick>Back</onclick>
+			<visible>Skin.HasSetting(touch_mode)</visible>
+		</control>
+	</include>
+
+	<!-- Centered dialog panel. Put the dialog's controls inside the include. -->
+	<include name="DialogFrame">
+		<param name="w" default="1000"/>
+		<param name="h" default="600"/>
+		<definition>
+			<control type="image">
+				<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+				<texture colordiffuse="shade">x1/white.png</texture>
+			</control>
+			<!-- Touch: tapping outside the panel closes the dialog -->
+			<control type="button">
+				<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+				<texturefocus/><texturenofocus/>
+				<onclick>Action(close)</onclick>
+				<visible>Skin.HasSetting(touch_mode)</visible>
+			</control>
+			<control type="group">
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<control type="image">
+					<left>-36</left><top>-36</top><right>-36</right><bottom>-36</bottom>
+					<texture border="36">x1/shadow.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+					<texture border="16" colordiffuse="panel">x1/round.png</texture>
+				</control>
+				<nested/>
+			</control>
+		</definition>
+	</include>
+
+	<include name="DialogHeading">
+		<param name="label" default=""/>
+		<definition>
+			<control type="label" id="1">
+				<left>48</left><top>28</top><right>48</right><height>64</height>
+				<font>title</font>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
+
+	<!-- A button Kodi drives by id (labels usually filled in by Kodi) -->
+	<include name="DialogButton">
+		<param name="id"/>
+		<param name="label" default=""/>
+		<param name="width" default="280"/>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<align>center</align>
+				<textoffsetx>16</textoffsetx>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Button that runs a builtin -->
+	<include name="ActionButton">
+		<param name="id"/>
+		<param name="label"/>
+		<param name="onclick"/>
+		<param name="width" default="360"/>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>$PARAM[width]</width>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick]</onclick>
+			</control>
+		</definition>
+	</include>
+
+	<include name="Clock">
+		<control type="label">
+			<right>72</right><top>40</top><width>300</width><height>48</height>
+			<align>right</align>
+			<font>clock</font>
+			<textcolor>text_dim</textcolor>
+			<label>$INFO[System.Time]</label>
+			<visible>!Skin.HasSetting(hide_clock)</visible>
+		</control>
+	</include>
+
+	<include name="BusySpinner">
+		<control type="image">
+			<width>64</width><height>64</height>
+			<texture colordiffuse="accent">x1/spinner.png</texture>
+			<animation effect="rotate" end="-360" center="auto" time="900" loop="true" condition="true">Conditional</animation>
+		</control>
+	</include>
+
+	<!-- Standard fade for windows/dialogs -->
+	<include name="WindowFade">
+		<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+		<animation effect="fade" start="100" end="0" time="150">WindowClose</animation>
+	</include>
+	<include name="DialogZoom">
+		<animation type="WindowOpen" reversible="false">
+			<effect type="fade" start="0" end="100" time="180"/>
+			<effect type="zoom" start="94" end="100" center="960,540" time="220" tween="cubic" easing="out"/>
+		</animation>
+		<animation type="WindowClose" reversible="false">
+			<effect type="fade" start="100" end="0" time="140"/>
+		</animation>
+	</include>
+
+	<variable name="ListFocusText3">
+		<value condition="Control.HasFocus(3)">focus_text</value>
+		<value>text</value>
+	</variable>
+	<variable name="ListFocusText6">
+		<value condition="Control.HasFocus(6)">focus_text</value>
+		<value>text</value>
+	</variable>
+	<variable name="ListFocusText50">
+		<value condition="Control.HasFocus(50)">focus_text</value>
+		<value>text</value>
+	</variable>
+	<variable name="ListFocusText51">
+		<value condition="Control.HasFocus(51)">focus_text</value>
+		<value>text</value>
+	</variable>
+	<variable name="ListFocusText996">
+		<value condition="Control.HasFocus(996)">focus_text</value>
+		<value>text</value>
+	</variable>
+
+	<variable name="ListFocusText10">
+		<value condition="Control.HasFocus(10)">focus_text</value>
+		<value>text</value>
+	</variable>
+
+	<variable name="ListFocusText450">
+		<value condition="Control.HasFocus(450)">focus_text</value>
+		<value>text</value>
+	</variable>
+
+	<variable name="ListFocusText1100">
+		<value condition="Control.HasFocus(1100)">focus_text</value>
+		<value>text</value>
+	</variable>
+
+	<variable name="ListFocusText1101">
+		<value condition="Control.HasFocus(1101)">focus_text</value>
+		<value>text</value>
+	</variable>
+</includes>

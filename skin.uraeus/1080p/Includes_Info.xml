@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shared pieces for info pages (library DialogVideoInfo + our TMDb info window) -->
+<includes>
+	<include name="InfoHeader">
+		<param name="item" default="ListItem"/>
+		<definition>
+			<control type="grouplist">
+				<left>0</left><top>0</top><width>1100</width><height>420</height>
+				<orientation>vertical</orientation>
+				<itemgap>10</itemgap>
+				<control type="image">
+					<width>700</width><height>170</height>
+					<texture background="true">$INFO[$PARAM[item].Art(clearlogo)]</texture>
+					<aspectratio align="left" aligny="bottom">keep</aspectratio>
+					<visible>!String.IsEmpty($PARAM[item].Art(clearlogo))</visible>
+				</control>
+				<control type="textbox">
+					<width>1100</width>
+					<height max="172">auto</height>
+					<font>display</font><textcolor>text</textcolor>
+					<label>$INFO[$PARAM[item].Title]</label>
+					<visible>String.IsEmpty($PARAM[item].Art(clearlogo))</visible>
+				</control>
+				<control type="label">
+					<width>1200</width><height>40</height>
+					<font>body_bold</font><textcolor>text_dim</textcolor>
+					<label>$INFO[$PARAM[item].Year]$INFO[$PARAM[item].Rating,  •  ,/10]$INFO[$PARAM[item].Mpaa,  •  ,]$INFO[$PARAM[item].Duration(mins),  •  , min]$INFO[$PARAM[item].Genre,  •  ,]</label>
+				</control>
+				<control type="label">
+					<width>1200</width><height>36</height>
+					<font>small</font><textcolor>text_dim</textcolor><label>$INFO[$PARAM[item].Tagline]</label>
+					<visible>!String.IsEmpty($PARAM[item].Tagline)</visible>
+				</control>
+				<!-- No autoscroll: a scrolling textbox draws past its own edges -->
+				<control type="textbox">
+					<width>1000</width><height>105</height>
+					<font>body</font><textcolor>text</textcolor>
+					<label>$INFO[$PARAM[item].Plot]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- The details list keeps the previous title until the new one loads: use it only when it matches -->
+	<expression name="InfoReady">!String.IsEmpty(Window(Home).Property(uraeus.info.ready)) + !Container(100).IsUpdating</expression>
+	<variable name="InfoFanart">
+		<value condition="$EXP[InfoReady]">$INFO[Container(100).ListItem.Art(fanart)]</value>
+		<value>$INFO[Window(Home).Property(uraeus.info.pre_fanart)]</value>
+	</variable>
+	<include name="InfoPreviewHeader">
+		<control type="grouplist">
+			<left>0</left><top>0</top><width>1100</width><height>420</height>
+			<orientation>vertical</orientation>
+			<itemgap>10</itemgap>
+			<control type="image">
+				<width>700</width><height>170</height>
+				<texture background="true">$INFO[Window(Home).Property(uraeus.info.pre_clearlogo)]</texture>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<visible>!String.IsEmpty(Window(Home).Property(uraeus.info.pre_clearlogo))</visible>
+			</control>
+			<control type="textbox">
+				<width>1100</width>
+				<height max="172">auto</height>
+				<font>display</font><textcolor>text</textcolor>
+				<label>$INFO[Window(Home).Property(uraeus.info.pre_title)]</label>
+				<visible>String.IsEmpty(Window(Home).Property(uraeus.info.pre_clearlogo))</visible>
+			</control>
+			<control type="label">
+				<width>1200</width><height>40</height>
+				<font>body_bold</font><textcolor>text_dim</textcolor>
+				<label>$INFO[Window(Home).Property(uraeus.info.pre_meta)]</label>
+			</control>
+			<control type="textbox">
+				<width>1000</width><height>105</height>
+				<font>body</font><textcolor>text</textcolor>
+				<label>$INFO[Window(Home).Property(uraeus.info.pre_plot)]</label>
+			</control>
+		</control>
+	</include>
+	<variable name="WatchlistLabel">
+		<value condition="$EXP[InfoReady] + String.IsEqual(Container(100).ListItem.Property(in_watchlist),true)">On My List</value>
+		<value>Add to My List</value>
+	</variable>
+	<variable name="TrailerMuteLabel">
+		<value condition="String.IsEqual(Window(Home).Property(uraeus.preview.muted),true)">Unmute trailer</value>
+		<value>Mute trailer</value>
+	</variable>
+	<variable name="SearchTitle">
+		<value condition="!String.IsEmpty(Window(Home).Property(uraeus.search.person))">$INFO[Window(Home).Property(uraeus.search.query),Starring ,]</value>
+		<value>$INFO[Window(Home).Property(uraeus.search.query),Results for “,”]</value>
+	</variable>
+</includes>

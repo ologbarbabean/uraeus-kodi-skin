@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Templates Kodi clones to build settings lists (ids are fixed by Kodi) -->
+<includes>
+	<include name="SettingsTemplates">
+		<param name="width" default="1200"/>
+		<definition>
+			<control type="button" id="7"><width>$PARAM[width]</width><label/><label2/></control>
+			<control type="radiobutton" id="8"><width>$PARAM[width]</width></control>
+			<control type="spincontrolex" id="9"><width>$PARAM[width]</width></control>
+			<control type="image" id="11"><width>$PARAM[width]</width><height>2</height><texture colordiffuse="22FFFFFF">x1/white.png</texture></control>
+			<control type="edit" id="12"><width>$PARAM[width]</width></control>
+			<control type="sliderex" id="13"><width>$PARAM[width]</width></control>
+			<control type="label" id="14"><width>$PARAM[width]</width><height>56</height><font>small</font><textcolor>text_dim</textcolor></control>
+			<control type="colorbutton" id="15"><width>$PARAM[width]</width></control>
+		</definition>
+	</include>
+</includes>

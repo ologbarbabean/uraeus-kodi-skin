@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">999</defaultcontrol>
+	<include>WindowFade</include>
+	<controls>
+		<control type="button" id="999">
+			<width>1</width><height>1</height><texturefocus/><texturenofocus/>
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="image">
+			<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+			<texture colordiffuse="66000000">x1/white.png</texture>
+		</control>
+		<include>PlayerTitle</include>
+		<control type="textbox">
+			<left>104</left><top>180</top><width>1100</width><height>300</height>
+			<label>$INFO[VideoPlayer.Plot]</label>
+		</control>
+		<include>PlayerProgress</include>
+	</controls>
+</window>

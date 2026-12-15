@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Top navigation. Tab buttons call the data add-on, which swaps the row set. -->
+	<include name="TopMenuButton">
+		<param name="id"/>
+		<param name="label"/>
+		<param name="tab" default="none"/>
+		<param name="onclick"/>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<height>56</height>
+				<font>body_bold</font>
+				<textoffsetx>24</textoffsetx>
+				<!-- the active tab is bright, the rest dim (replaces the old HOME/MOVIES caption) -->
+				<textcolor>$VAR[TabColor_$PARAM[tab]]</textcolor>
+				<texturenofocus/>
+				<texturefocus border="28" colordiffuse="text">x1/pill.png</texturefocus>
+				<label>$PARAM[label]</label>
+				<onclick>$PARAM[onclick]</onclick>
+			</control>
+		</definition>
+	</include>
+
+	<include name="TopMenuIcon">
+		<param name="id"/>
+		<param name="icon"/>
+		<param name="onclick"/>
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>56</width>
+				<height>56</height>
+				<texturenofocus colordiffuse="text_dim">$PARAM[icon]</texturenofocus>
+				<texturefocus colordiffuse="accent">$PARAM[icon]</texturefocus>
+				<onclick>$PARAM[onclick]</onclick>
+			</control>
+		</definition>
+	</include>
+
+	<include name="TopMenu">
+		<control type="grouplist" id="9000">
+			<left>104</left><top>36</top><width>1500</width><height>56</height>
+			<orientation>horizontal</orientation>
+			<itemgap>8</itemgap>
+			<ondown>4000</ondown>
+			<include content="TopMenuButton">
+				<param name="id" value="9001"/><param name="label" value="Home"/><param name="tab" value="home"/>
+				<param name="onclick" value="RunPlugin(plugin://plugin.video.uraeus/?action=tab&amp;name=home)"/>
+			</include>
+			<include content="TopMenuButton">
+				<param name="id" value="9002"/><param name="label" value="Movies"/><param name="tab" value="movies"/>
+				<param name="onclick" value="RunPlugin(plugin://plugin.video.uraeus/?action=tab&amp;name=movies)"/>
+			</include>
+			<include content="TopMenuButton">
+				<param name="id" value="9003"/><param name="label" value="TV Shows"/><param name="tab" value="tv"/>
+				<param name="onclick" value="RunPlugin(plugin://plugin.video.uraeus/?action=tab&amp;name=tv)"/>
+			</include>
+			<include content="TopMenuButton">
+				<param name="id" value="9004"/><param name="label" value="My List"/><param name="tab" value="mylist"/>
+				<param name="onclick" value="RunPlugin(plugin://plugin.video.uraeus/?action=tab&amp;name=mylist)"/>
+			</include>
+			<include content="TopMenuButton">
+				<param name="id" value="9005"/><param name="label" value="Library"/>
+				<param name="onclick" value="ActivateWindow(Videos,root)"/>
+			</include>
+			<include content="TopMenuIcon">
+				<param name="id" value="9010"/><param name="icon" value="x1/icons/search.png"/>
+				<param name="onclick" value="RunPlugin(plugin://plugin.video.uraeus/?action=search)"/>
+			</include>
+			<include content="TopMenuIcon">
+				<param name="id" value="9013"/><param name="icon" value="x1/icons/dice.png"/>
+				<param name="onclick" value="RunPlugin(plugin://plugin.video.uraeus/?action=surprise)"/>
+			</include>
+			<include content="TopMenuIcon">
+				<param name="id" value="9011"/><param name="icon" value="x1/icons/settings.png"/>
+				<param name="onclick" value="ActivateWindow(Settings)"/>
+			</include>
+			<include content="TopMenuIcon">
+				<param name="id" value="9012"/><param name="icon" value="x1/icons/power.png"/>
+				<param name="onclick" value="ActivateWindow(ShutdownMenu)"/>
+			</include>
+		</control>
+	</include>
+
+	<variable name="TabColor_home">
+		<value condition="String.IsEqual(Window(Home).Property(uraeus.tab),home) | String.IsEmpty(Window(Home).Property(uraeus.tab))">accent</value>
+		<value>text_dim</value>
+	</variable>
+	<variable name="TabColor_movies">
+		<value condition="String.IsEqual(Window(Home).Property(uraeus.tab),movies)">accent</value>
+		<value>text_dim</value>
+	</variable>
+	<variable name="TabColor_tv">
+		<value condition="String.IsEqual(Window(Home).Property(uraeus.tab),tv)">accent</value>
+		<value>text_dim</value>
+	</variable>
+	<variable name="TabColor_mylist">
+		<value condition="String.IsEqual(Window(Home).Property(uraeus.tab),mylist)">accent</value>
+		<value>text_dim</value>
+	</variable>
+	<variable name="TabColor_none">
+		<value>text_dim</value>
+	</variable>
+
+	<!-- Big title area driven by the focused item (sits above the rows, which start at 600) -->
+	<!-- Home backdrop: black with the focused title's fanart faintly behind -->
+	<include name="HomeBackground">
+		<include>Background</include>
+		<control type="image">
+			<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+			<texture background="true" colordiffuse="38FFFFFF">$INFO[ListItem.Art(fanart)]</texture>
+			<aspectratio>scale</aspectratio>
+			<fadetime>400</fadetime>
+		</control>
+		<control type="image">
+			<left>0</left><top>0</top><right>0</right><height>300</height>
+			<texture colordiffuse="bg">x1/grad_up.png</texture>
+		</control>
+		<control type="image">
+			<left>0</left><top>540</top><right>0</right><bottom>0</bottom>
+			<texture colordiffuse="bg">x1/grad_down.png</texture>
+		</control>
+	</include>
+
+	<include name="Hero">
+		<!-- Stacked top-down so a one-line title doesn't leave a gap and a two-line title doesn't overlap -->
+		<control type="grouplist">
+			<left>104</left><top>132</top><width>1100</width><height>452</height>
+			<orientation>vertical</orientation>
+			<itemgap>12</itemgap>
+			<visible>!Control.HasFocus(9000) + !Control.HasFocus(5000) + !String.IsEmpty(ListItem.Label)</visible>
+			<include>WindowFade</include>
+			<control type="image">
+				<width>620</width><height>150</height>
+				<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<visible>!String.IsEmpty(ListItem.Art(clearlogo))</visible>
+			</control>
+			<!-- display font is 56 = ~84px per line, so 172 shows at most two whole lines -->
+			<control type="textbox">
+				<width>1100</width>
+				<height max="172">auto</height>
+				<font>display</font><textcolor>text</textcolor>
+				<label>$VAR[HeroTitle]</label>
+				<visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+			</control>
+			<control type="label">
+				<width>1000</width><height>40</height>
+				<font>body_bold</font><textcolor>text_dim</textcolor>
+				<label>$VAR[HeroMeta]</label>
+				<!-- action cards (e.g. Sign in to Trakt) have no meta: don't leave a blank line -->
+				<visible>!String.IsEmpty(ListItem.Year) | !String.IsEmpty(ListItem.Genre)</visible>
+			</control>
+			<control type="textbox">
+				<width>900</width><height>126</height>
+				<font>body</font>
+				<label>$INFO[ListItem.Plot]</label>
+				<visible>!Skin.HasSetting(hide_hero_plot)</visible>
+			</control>
+			<control type="label">
+				<width>1000</width><height>40</height>
+				<font>small</font><textcolor>accent</textcolor>
+				<label>$INFO[ListItem.Property(providers),Available on ,]</label>
+				<visible>!String.IsEmpty(ListItem.Property(providers))</visible>
+			</control>
+		</control>
+	</include>
+
+	<variable name="HeroTitle">
+		<value condition="!String.IsEmpty(ListItem.TVShowTitle) + String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
+		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+
+	<variable name="HeroMeta">
+		<value>$INFO[ListItem.Year]$INFO[ListItem.Rating,  •  ,/10]$INFO[ListItem.Mpaa,  •  ,]$INFO[ListItem.Genre,  •  ,]$INFO[ListItem.Duration(mins),  •  , min]</value>
+	</variable>
+
+	<variable name="EmptyStateTitle">
+		<value condition="!String.IsEmpty(Window(Home).Property(uraeus.setup_needed))">Almost ready</value>
+		<value>Getting things ready…</value>
+	</variable>
+	<variable name="EmptyStateBody">
+		<value condition="!String.IsEmpty(Window(Home).Property(uraeus.setup_needed))">Movies and shows need a TMDb key. Add it in Uraeus settings, or put a uraeus-provision.json in the Download folder and restart.</value>
+		<value>Loading your rows…</value>
+	</variable>
+</includes>

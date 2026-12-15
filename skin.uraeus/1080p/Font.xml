@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sizes are 1080p units; build.py doubles them for 2160p.
+     Fonts (2026-12-13): Marcellus for all text, Cinzel Decorative Bold for the Uraeus wordmark (brand). Both SIL OFL 1.1.
+     Marcellus has one weight, so bold/medium/light roles differ by size only. -->
+<fonts>
+	<fontset id="Default" idloc="31390">
+		<!-- Kodi's built-in windows reference font10..font13 / font_flag; keep these aliases. -->
+		<font><name>font10</name><filename>Marcellus-Regular.ttf</filename><size>22</size></font>
+		<font><name>font12</name><filename>Marcellus-Regular.ttf</filename><size>26</size></font>
+		<font><name>font13</name><filename>Marcellus-Regular.ttf</filename><size>28</size></font>
+		<font><name>font14</name><filename>Marcellus-Regular.ttf</filename><size>30</size></font>
+		<!-- Semantic fonts used by this skin -->
+		<font><name>tiny</name><filename>Marcellus-Regular.ttf</filename><size>20</size></font>
+		<font><name>small</name><filename>Marcellus-Regular.ttf</filename><size>24</size></font>
+		<font><name>body</name><filename>Marcellus-Regular.ttf</filename><size>28</size></font>
+		<font><name>body_bold</name><filename>Marcellus-Regular.ttf</filename><size>28</size></font>
+		<font><name>label</name><filename>Marcellus-Regular.ttf</filename><size>30</size></font>
+		<font><name>row_title</name><filename>Marcellus-Regular.ttf</filename><size>32</size></font>
+		<font><name>title</name><filename>Marcellus-Regular.ttf</filename><size>40</size></font>
+		<font><name>large</name><filename>Marcellus-Regular.ttf</filename><size>56</size></font>
+		<font><name>display</name><filename>Marcellus-Regular.ttf</filename><size>56</size></font>
+		<font><name>hero</name><filename>Marcellus-Regular.ttf</filename><size>76</size></font>
+		<font><name>brand</name><filename>CinzelDecorative-Bold.ttf</filename><size>88</size></font>
+		<font><name>clock</name><filename>Marcellus-Regular.ttf</filename><size>34</size></font>
+	</fontset>
+</fonts>

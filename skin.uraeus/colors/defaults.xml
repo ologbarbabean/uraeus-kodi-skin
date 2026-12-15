@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Uraeus palette: gold and black primary, sandstone accents (2026-12-09). -->
+<colors>
+	<color name="bg">FF0A0907</color>
+	<color name="panel">F2141210</color>
+	<color name="panel_hi">FF221D16</color>
+	<color name="text">FFF5EFE3</color>
+	<color name="text_dim">FFB9AD95</color>
+	<color name="text_off">66F5EFE3</color>
+	<color name="accent">FFD4A537</color>
+	<color name="accent_dim">FF8F6E22</color>
+	<color name="sand">FFD8C29D</color>
+	<color name="sand_dark">FF7A6A50</color>
+	<color name="shade">CC000000</color>
+	<color name="shade_lite">66000000</color>
+	<color name="focus_text">FF0A0907</color>
+</colors>

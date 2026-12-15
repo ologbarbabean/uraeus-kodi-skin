@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Surprise me. plugin.video.uraeus sets Window(Home).Property(uraeus.surprise.seed) on each press;
+     the three rows reload when it changes. -->
+<window type="window" id="1102">
+	<defaultcontrol always="true">4000</defaultcontrol>
+	<include>WindowFade</include>
+	<controls>
+		<include>FanartBackground</include>
+		<control type="label">
+			<left>104</left><top>40</top><width>1200</width><height>64</height>
+			<font>large</font>
+			<label>Surprise me</label>
+		</control>
+		<control type="button" id="9000">
+			<right>104</right><top>36</top><width>360</width>
+			<label>Shuffle again</label>
+			<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=surprise)</onclick>
+			<ondown>11211</ondown>
+		</control>
+		<control type="grouplist" id="4000">
+			<left>80</left><top>120</top><right>0</right><bottom>0</bottom>
+			<orientation>vertical</orientation>
+			<onup>9000</onup>
+			<include content="Row">
+				<param name="group_id" value="11211"/>
+				<param name="list_id" value="1211"/>
+				<param name="up" value="9000"/>
+				<param name="down" value="11212"/>
+				<param name="label" value="Best of the last 3 months"/>
+				<param name="height" value="480"/>
+				<param name="content" value="plugin://plugin.video.uraeus/?action=list&amp;src=surprise&amp;part=best&amp;seed=$INFO[Window(Home).Property(uraeus.surprise.seed)]"/>
+			</include>
+			<include content="Row">
+				<param name="group_id" value="11212"/>
+				<param name="list_id" value="1212"/>
+				<param name="up" value="11211"/>
+				<param name="down" value="11213"/>
+				<param name="label" value="Fresh picks from the last 3 months"/>
+				<param name="height" value="480"/>
+				<param name="content" value="plugin://plugin.video.uraeus/?action=list&amp;src=surprise&amp;part=fresh&amp;seed=$INFO[Window(Home).Property(uraeus.surprise.seed)]"/>
+			</include>
+			<include content="Row">
+				<param name="group_id" value="11213"/>
+				<param name="list_id" value="1213"/>
+				<param name="up" value="11212"/>
+				<param name="down" value="1213"/>
+				<param name="label" value="Wildcards"/>
+				<param name="height" value="480"/>
+				<param name="content" value="plugin://plugin.video.uraeus/?action=list&amp;src=surprise&amp;part=random&amp;seed=$INFO[Window(Home).Property(uraeus.surprise.seed)]"/>
+			</include>
+		</control>
+		<include>TouchBack</include>
+	</controls>
+</window>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skin options. Add more as we design. -->
+<window>
+	<defaultcontrol always="true">600</defaultcontrol>
+	<include>WindowFade</include>
+	<controls>
+		<include>Background</include>
+		<control type="label">
+			<left>104</left><top>48</top><width>1200</width><height>64</height>
+			<font>large</font><label>Skin settings</label>
+		</control>
+		<control type="grouplist" id="600">
+			<left>104</left><top>160</top><width>900</width><height>800</height>
+			<itemgap>8</itemgap>
+			<control type="radiobutton" id="601">
+				<width>900</width>
+				<label>Hide clock</label>
+				<selected>Skin.HasSetting(hide_clock)</selected>
+				<onclick>Skin.ToggleSetting(hide_clock)</onclick>
+			</control>
+			<!-- 602 "Hide plot on home screen" removed with the hero banner (2026-12-09) -->
+			<control type="radiobutton" id="603">
+				<width>900</width>
+				<label>Hide apps row</label>
+				<selected>Skin.HasSetting(hide_apps_row)</selected>
+				<onclick>Skin.ToggleSetting(hide_apps_row)</onclick>
+			</control>
+			<control type="radiobutton" id="610">
+				<width>900</width>
+				<label>Touch mode (on-screen Back, tap outside a pop-up to close it)</label>
+				<selected>Skin.HasSetting(touch_mode)</selected>
+				<onclick>Skin.ToggleSetting(touch_mode)</onclick>
+			</control>
+			<control type="button" id="615">
+				<width>900</width>
+				<label>Run Uraeus setup (apply uraeus-provision.json)</label>
+				<onclick>RunScript(script.uraeus.setup)</onclick>
+				<visible>System.HasAddon(script.uraeus.setup)</visible>
+			</control>
+			<control type="button" id="616">
+				<width>900</width>
+				<label>Set up this box again (region, services, remote)</label>
+				<onclick>RunScript(script.uraeus.setup,wizard)</onclick>
+				<visible>System.HasAddon(script.uraeus.setup)</visible>
+			</control>
+			<control type="button" id="617">
+				<width>900</width>
+				<label>Connect your own library (Jellyfin)</label>
+				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=jellyfin_connect)</onclick>
+			</control>
+			<control type="button" id="620">
+				<width>900</width>
+				<label>Reload skin</label>
+				<onclick>ReloadSkin()</onclick>
+			</control>
+		</control>
+		<include>TouchBack</include>
+	</controls>
+</window>

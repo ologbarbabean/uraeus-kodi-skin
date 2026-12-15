@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<depth>DepthMax</depth>
+	<zorder>2</zorder>
+	<controls>
+		<control type="group">
+			<right>72</right><bottom>72</bottom><width>64</width><height>64</height>
+			<include>BusySpinner</include>
+		</control>
+	</controls>
+</window>

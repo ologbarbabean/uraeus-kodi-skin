@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Player OSD settings, add-on dialogs, etc. -->
+<window>
+	<defaultcontrol always="true">5</defaultcontrol>
+	<include>DialogZoom</include>
+	<controls>
+		<include content="DialogFrame">
+			<param name="w" value="1300"/>
+			<param name="h" value="900"/>
+			<control type="label" id="2">
+				<left>48</left><top>28</top><right>48</right><height>64</height>
+				<font>title</font>
+			</control>
+			<control type="grouplist" id="5">
+				<left>48</left><top>112</top><right>72</right><height>600</height>
+				<itemgap>8</itemgap>
+				<pagecontrol>60</pagecontrol>
+				<onright>60</onright>
+				<ondown>9000</ondown>
+			</control>
+			<include content="SettingsTemplates"><param name="width" value="1180"/></include>
+			<control type="scrollbar" id="60">
+				<right>40</right><top>112</top><height>600</height>
+				<onleft>5</onleft>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>48</left><bottom>36</bottom><right>48</right><height>72</height>
+				<orientation>horizontal</orientation><align>right</align><itemgap>16</itemgap>
+				<onup>5</onup>
+				<include content="DialogButton"><param name="id" value="28"/><param name="label" value="$LOCALIZE[186]"/></include>
+				<include content="DialogButton"><param name="id" value="29"/><param name="label" value="$LOCALIZE[222]"/></include>
+				<include content="DialogButton"><param name="id" value="30"/><param name="label" value="$LOCALIZE[409]"/></include>
+			</control>
+		</include>
+	</controls>
+</window>

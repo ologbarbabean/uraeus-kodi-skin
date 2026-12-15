@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Default look for every control type. Change here, it changes everywhere. -->
+<includes>
+	<default type="button">
+		<height>72</height>
+		<font>label</font>
+		<textcolor>text</textcolor>
+		<focusedcolor>focus_text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>28</textoffsetx>
+		<align>left</align>
+		<aligny>center</aligny>
+		<texturefocus border="16" colordiffuse="accent">x1/round.png</texturefocus>
+		<texturenofocus border="16" colordiffuse="panel_hi">x1/round.png</texturenofocus>
+		<pulseonselect>false</pulseonselect>
+	</default>
+	<default type="togglebutton">
+		<height>72</height>
+		<font>label</font>
+		<textcolor>text</textcolor>
+		<focusedcolor>focus_text</focusedcolor>
+		<textoffsetx>28</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="16" colordiffuse="accent">x1/round.png</texturefocus>
+		<texturenofocus border="16" colordiffuse="panel_hi">x1/round.png</texturenofocus>
+		<alttexturefocus border="16" colordiffuse="accent">x1/round.png</alttexturefocus>
+		<alttexturenofocus border="16" colordiffuse="panel_hi">x1/round.png</alttexturenofocus>
+	</default>
+	<default type="radiobutton">
+		<height>72</height>
+		<font>label</font>
+		<textcolor>text</textcolor>
+		<focusedcolor>focus_text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>28</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="16" colordiffuse="accent">x1/round.png</texturefocus>
+		<texturenofocus border="16" colordiffuse="panel_hi">x1/round.png</texturenofocus>
+		<textureradioonfocus colordiffuse="focus_text">x1/icons/check.png</textureradioonfocus>
+		<textureradioonnofocus colordiffuse="accent">x1/icons/check.png</textureradioonnofocus>
+		<textureradioofffocus colordiffuse="66000000">x1/icons/check.png</textureradioofffocus>
+		<textureradiooffnofocus colordiffuse="22FFFFFF">x1/icons/check.png</textureradiooffnofocus>
+		<radiowidth>36</radiowidth>
+		<radioheight>36</radioheight>
+		
+	</default>
+	<default type="spincontrolex">
+		<height>72</height>
+		<font>label</font>
+		<textcolor>text</textcolor>
+		<focusedcolor>focus_text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>28</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="16" colordiffuse="accent">x1/round.png</texturefocus>
+		<texturenofocus border="16" colordiffuse="panel_hi">x1/round.png</texturenofocus>
+		<textureup colordiffuse="text_dim">x1/icons/prev.png</textureup>
+		<textureupfocus colordiffuse="focus_text">x1/icons/prev.png</textureupfocus>
+		<texturedown colordiffuse="text_dim">x1/icons/next.png</texturedown>
+		<texturedownfocus colordiffuse="focus_text">x1/icons/next.png</texturedownfocus>
+		<spinwidth>32</spinwidth>
+		<spinheight>32</spinheight>
+		<spinposx>0</spinposx>
+	</default>
+	<default type="sliderex">
+		<height>72</height>
+		<font>label</font>
+		<textcolor>text</textcolor>
+		<focusedcolor>focus_text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>28</textoffsetx>
+		<texturefocus border="16" colordiffuse="accent">x1/round.png</texturefocus>
+		<texturenofocus border="16" colordiffuse="panel_hi">x1/round.png</texturenofocus>
+		<texturesliderbar border="4" colordiffuse="44FFFFFF">x1/bar.png</texturesliderbar>
+		<textureslidernib colordiffuse="text">x1/icons/plus.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="focus_text">x1/icons/plus.png</textureslidernibfocus>
+		<sliderwidth>300</sliderwidth>
+		<sliderheight>16</sliderheight>
+	</default>
+	<default type="edit">
+		<height>72</height>
+		<font>label</font>
+		<textcolor>text</textcolor>
+		<focusedcolor>focus_text</focusedcolor>
+		<disabledcolor>text_off</disabledcolor>
+		<textoffsetx>28</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="16" colordiffuse="accent">x1/round.png</texturefocus>
+		<texturenofocus border="16" colordiffuse="panel_hi">x1/round.png</texturenofocus>
+	</default>
+	<default type="colorbutton">
+		<height>72</height>
+		<font>label</font>
+		<textcolor>text</textcolor>
+		<focusedcolor>focus_text</focusedcolor>
+		<textoffsetx>28</textoffsetx>
+		<aligny>center</aligny>
+		<texturefocus border="16" colordiffuse="accent">x1/round.png</texturefocus>
+		<texturenofocus border="16" colordiffuse="panel_hi">x1/round.png</texturenofocus>
+		<colorwidth>36</colorwidth>
+		<colorheight>36</colorheight>
+	</default>
+	<default type="label">
+		<font>body</font>
+		<textcolor>text</textcolor>
+		<!-- list items Kodi marks selected (e.g. a select dialog's preselected row) -->
+		<selectedcolor>text</selectedcolor>
+		<aligny>center</aligny>
+	</default>
+	<default type="fadelabel">
+		<font>body</font>
+		<textcolor>text</textcolor>
+	</default>
+	<default type="textbox">
+		<font>body</font>
+		<textcolor>text_dim</textcolor>
+	</default>
+	<default type="progress">
+		<height>8</height>
+		<texturebg border="4" colordiffuse="33FFFFFF">x1/bar.png</texturebg>
+		<midtexture border="4" colordiffuse="accent">x1/bar.png</midtexture>
+	</default>
+	<default type="slider">
+		<height>8</height>
+		<texturesliderbar border="4" colordiffuse="33FFFFFF">x1/bar.png</texturesliderbar>
+		<textureslidernib colordiffuse="text">x1/pill.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="accent">x1/pill.png</textureslidernibfocus>
+	</default>
+	<default type="scrollbar">
+		<width>8</width>
+		<texturesliderbackground border="4" colordiffuse="22FFFFFF">x1/bar.png</texturesliderbackground>
+		<texturesliderbar border="4" colordiffuse="66FFFFFF">x1/bar.png</texturesliderbar>
+		<texturesliderbarfocus border="4" colordiffuse="accent">x1/bar.png</texturesliderbarfocus>
+		<orientation>vertical</orientation>
+		<showonepage>false</showonepage>
+	</default>
+</includes>

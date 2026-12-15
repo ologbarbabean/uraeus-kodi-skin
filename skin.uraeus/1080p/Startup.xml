@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Placeholder 2-second Uraeus intro (2026-12-09): gold sun disc, wordmark, then Home.
+     The timer is 3s: Kodi starts drawing ~0.5s after this window loads (measured on the tablet),
+     so the intro is on screen for about 2.5s and Home's first rows are ready when it appears.
+     The first frame matches script.uraeus.setup's splash.jpg so Kodi's load hands over cleanly. -->
+<window>
+	<!-- Tell the data add-on which layout Kodi chose (build.py writes 2160 into the 4K copy),
+	     so it can fetch artwork sized for it. -->
+	<onload>SetProperty(uraeus.guires,1080,home)</onload>
+	<onload>AlarmClock(uraeus_intro,ReplaceWindow($INFO[System.StartupWindow]),00:03,silent)</onload>
+	<controls>
+		<include>Background</include>
+		<control type="group">
+			<!-- sun disc -->
+			<control type="image">
+				<centerleft>50%</centerleft><top>300</top><width>200</width><height>200</height>
+				<texture colordiffuse="accent">x1/brand_disc.png</texture>
+			</control>
+			<control type="image">
+				<centerleft>50%</centerleft><top>270</top><width>260</width><height>260</height>
+				<texture colordiffuse="accent_dim">x1/brand_ring.png</texture>
+				<animation type="WindowOpen" reversible="false">
+					<effect type="fade" start="0" end="100" delay="200" time="500"/>
+					<effect type="zoom" start="80" end="100" center="960,400" delay="200" time="700" tween="cubic" easing="out"/>
+				</animation>
+			</control>
+			<control type="label">
+				<left>0</left><top>580</top><width>1920</width><height>110</height>
+				<align>center</align>
+				<font>brand</font>
+				<textcolor>accent</textcolor>
+				<label>URAEUS</label>
+				<animation type="WindowOpen" reversible="false">
+					<effect type="fade" start="0" end="100" delay="450" time="500"/>
+					<effect type="slide" start="0,30" end="0,0" delay="450" time="500" tween="cubic" easing="out"/>
+				</animation>
+			</control>
+			<control type="label">
+				<left>0</left><top>700</top><width>1920</width><height>40</height>
+				<align>center</align>
+				<font>small</font>
+				<textcolor>sand</textcolor>
+				<label>uraeus.stream</label>
+				<animation type="WindowOpen" reversible="false">
+					<effect type="fade" start="0" end="100" delay="850" time="400"/>
+				</animation>
+			</control>
+		</control>
+	</controls>
+</window>

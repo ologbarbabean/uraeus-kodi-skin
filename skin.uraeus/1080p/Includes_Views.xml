@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Library / file views. Media windows list the ids they use in <views>. -->
+<includes>
+	<include name="ListView50">
+		<control type="list" id="50">
+			<left>104</left><top>160</top><width>1000</width><height>860</height>
+			<onleft>9000</onleft><onright>60</onright>
+			<pagecontrol>60</pagecontrol>
+			<scrolltime tween="cubic" easing="out">200</scrolltime>
+			<viewtype label="535">list</viewtype>
+			<itemlayout height="80">
+				<control type="image">
+					<left>12</left><top>12</top><width>56</width><height>56</height>
+					<texture background="true">$INFO[ListItem.Icon]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>84</left><top>0</top><right>220</right><height>80</height>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="label">
+					<right>24</right><top>0</top><width>200</width><height>80</height>
+					<align>right</align><font>small</font><textcolor>text_dim</textcolor>
+					<label>$INFO[ListItem.Label2]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout height="80">
+				<control type="image">
+					<left>0</left><top>2</top><right>0</right><height>76</height>
+					<texture border="16" colordiffuse="accent">x1/round.png</texture>
+					<visible>Control.HasFocus(50)</visible>
+				</control>
+				<control type="image">
+					<left>12</left><top>12</top><width>56</width><height>56</height>
+					<texture background="true">$INFO[ListItem.Icon]</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<left>84</left><top>0</top><right>220</right><height>80</height>
+					<label>$INFO[ListItem.Label]</label>
+					<textcolor>focus_text</textcolor><selectedcolor>focus_text</selectedcolor>
+					<scroll>true</scroll>
+				<visible>Control.HasFocus(50)</visible></control>
+				<control type="label">
+					<left>84</left><top>0</top><right>220</right><height>80</height>
+					<label>$INFO[ListItem.Label]</label>
+					<textcolor>text</textcolor>
+					<scroll>true</scroll>
+				<visible>!Control.HasFocus(50)</visible></control>
+				<control type="label">
+					<right>24</right><top>0</top><width>200</width><height>80</height>
+					<align>right</align><font>small</font>
+					<label>$INFO[ListItem.Label2]</label>
+					<textcolor>focus_text</textcolor><selectedcolor>focus_text</selectedcolor>
+				<visible>Control.HasFocus(50)</visible></control>
+				<control type="label">
+					<right>24</right><top>0</top><width>200</width><height>80</height>
+					<align>right</align><font>small</font>
+					<label>$INFO[ListItem.Label2]</label>
+					<textcolor>text</textcolor>
+				<visible>!Control.HasFocus(50)</visible></control>
+			</focusedlayout>
+		</control>
+		<control type="scrollbar" id="60">
+			<left>1124</left><top>160</top><height>860</height>
+			<onleft>50</onleft>
+			<visible>Control.IsVisible(50)</visible>
+		</control>
+		<!-- Side info for the list view -->
+		<control type="group">
+			<left>1180</left><top>160</top><width>640</width><height>860</height>
+			<visible>Control.IsVisible(50)</visible>
+			<control type="image">
+				<left>0</left><top>0</top><width>640</width><height>480</height>
+				<texture background="true">$VAR[ViewSideArt]</texture>
+				<aspectratio aligny="top">keep</aspectratio>
+			</control>
+			<control type="textbox">
+				<left>0</left><top>500</top><width>640</width><height>340</height>
+				<font>small</font>
+				<label>$INFO[ListItem.Plot]</label>
+			</control>
+		</control>
+	</include>
+
+	<variable name="ViewSideArt">
+		<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+		<value>$INFO[ListItem.Icon]</value>
+	</variable>
+
+	<include name="PosterView51">
+		<control type="panel" id="51">
+			<left>96</left><top>150</top><right>80</right><height>900</height>
+			<onleft>9000</onleft><onright>61</onright>
+			<pagecontrol>61</pagecontrol>
+			<scrolltime tween="cubic" easing="out">220</scrolltime>
+			<viewtype label="20021">poster</viewtype>
+			<include content="PosterLayout"><param name="list_id" value="51"/></include>
+		</control>
+		<control type="scrollbar" id="61">
+			<right>40</right><top>160</top><height>860</height>
+			<onleft>51</onleft>
+			<visible>Control.IsVisible(51)</visible>
+		</control>
+	</include>
+
+	<include name="MediaWindowHeader">
+		<param name="label" default="$INFO[Container.FolderName]"/>
+		<definition>
+			<control type="label">
+				<left>104</left><top>48</top><width>1300</width><height>64</height>
+				<font>large</font>
+				<label>$PARAM[label]</label>
+			</control>
+			<control type="label">
+				<left>104</left><top>108</top><width>1300</width><height>36</height>
+				<font>tiny</font><textcolor>text_dim</textcolor>
+				<label>$INFO[Container.NumItems,, items]$INFO[Container.SortMethod,  •  Sorted by ,]</label>
+			</control>
+			<include>Clock</include>
+		</definition>
+	</include>
+
+	<!-- Slide-out side menu (sort / view) for media windows, opened with Left -->
+	<include name="MediaSideMenu">
+		<control type="group">
+			<left>-520</left><top>0</top><width>520</width><bottom>0</bottom>
+			<animation effect="slide" start="0,0" end="520,0" time="220" tween="cubic" easing="out" condition="ControlGroup(9000).HasFocus">Conditional</animation>
+			<control type="image">
+				<left>0</left><top>0</top><width>520</width><bottom>0</bottom>
+				<texture colordiffuse="panel">x1/white.png</texture>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>40</left><top>140</top><width>440</width><height>900</height>
+				<itemgap>8</itemgap>
+				<onright condition="Control.IsVisible(50)">50</onright>
+				<onright condition="Control.IsVisible(51)">51</onright>
+				<onback condition="Control.IsVisible(50)">50</onback>
+				<onback condition="Control.IsVisible(51)">51</onback>
+				<control type="button" id="2"><width>440</width><label>$LOCALIZE[33032]: $INFO[Container.ViewMode]</label></control>
+				<control type="button" id="3"><width>440</width><label>$LOCALIZE[103]: $INFO[Container.SortMethod]</label></control>
+				<control type="togglebutton" id="4"><width>440</width><label>$LOCALIZE[584]</label><altlabel>$LOCALIZE[585]</altlabel><usealttexture>Container.SortDirection(Descending)</usealttexture></control>
+				<control type="button" id="19"><width>440</width><label>$LOCALIZE[587]</label></control>
+				<nested/>
+			</control>
+		</control>
+	</include>
+</includes>

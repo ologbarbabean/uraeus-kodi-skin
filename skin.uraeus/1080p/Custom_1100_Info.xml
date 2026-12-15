@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Uraeus info page for TMDb/Trakt items.
+  plugin.video.uraeus sets Window(Home).Property(uraeus.info.type|id) then opens this window.
+-->
+<window type="window" id="1100">
+	<defaultcontrol always="true">9000</defaultcontrol>
+	<include>WindowFade</include>
+	<controls>
+		<!-- Data holder: one item with the full details -->
+		<control type="list" id="100">
+			<left>-3000</left><top>0</top><width>10</width><height>10</height>
+			<itemlayout width="10" height="10"/>
+			<focusedlayout width="10" height="10"/>
+			<content target="videos">plugin://plugin.video.uraeus/?action=details&amp;type=$INFO[Window(Home).Property(uraeus.info.type)]&amp;id=$INFO[Window(Home).Property(uraeus.info.id)]&amp;rev=$INFO[Window(Home).Property(uraeus.info.rev)]</content>
+		</control>
+
+		<include content="FanartBackground"><param name="art" value="$VAR[InfoFanart]"/></include>
+		<include>Clock</include>
+
+		<control type="group">
+			<left>104</left><top>72</top><width>1300</width><height>420</height>
+			<visible>$EXP[InfoReady]</visible>
+			<include content="InfoHeader"><param name="item" value="Container(100).ListItem"/></include>
+		</control>
+		<!-- Until this title's details arrive: what the clicked card already knew (never the last title) -->
+		<control type="group">
+			<left>104</left><top>72</top><width>1300</width><height>420</height>
+			<visible>!$EXP[InfoReady]</visible>
+			<include>InfoPreviewHeader</include>
+		</control>
+		<control type="group">
+			<left>1792</left><top>460</top><width>48</width><height>48</height>
+			<visible>Container(100).IsUpdating | !$EXP[InfoReady]</visible>
+			<include>BusySpinner</include>
+		</control>
+
+		<control type="grouplist" id="9000">
+			<left>104</left><top>504</top><right>104</right><height>72</height>
+			<orientation>horizontal</orientation><itemgap>16</itemgap>
+			<ondown>11101</ondown>
+			<!-- Your player (Uraeus settings > Player): hands Play to the add-on the customer chose -->
+			<control type="button" id="9006">
+				<width>auto</width><label>Play</label>
+				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=play&amp;type=$INFO[Window(Home).Property(uraeus.info.type)]&amp;id=$INFO[Window(Home).Property(uraeus.info.id)])</onclick>
+				<visible>!String.IsEmpty(Window(Home).Property(uraeus.player.name))</visible>
+			</control>
+			<control type="button" id="9001">
+				<width>auto</width><label>Where to watch</label>
+				<onclick condition="!String.IsEmpty(Window(Home).Property(uraeus.info.n_providers))">SetFocus(1101)</onclick>
+				<onclick condition="String.IsEmpty(Window(Home).Property(uraeus.info.n_providers))">Notification(Uraeus,$INFO[Window(Home).Property(uraeus.info.watch_note)],4000)</onclick>
+			</control>
+			<control type="button" id="9002">
+				<width>auto</width>
+				<label>$VAR[WatchlistLabel]</label>
+				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=watchlist_toggle&amp;type=$INFO[Window(Home).Property(uraeus.info.type)]&amp;id=$INFO[Window(Home).Property(uraeus.info.id)])</onclick>
+				<visible>String.IsEqual(Window(Home).Property(uraeus.trakt.authed),true)</visible>
+			</control>
+			<control type="button" id="9003">
+				<width>auto</width><label>Mark watched</label>
+				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=mark_watched&amp;type=$INFO[Window(Home).Property(uraeus.info.type)]&amp;id=$INFO[Window(Home).Property(uraeus.info.id)])</onclick>
+				<visible>String.IsEqual(Window(Home).Property(uraeus.trakt.authed),true)</visible>
+			</control>
+			<control type="button" id="9004">
+				<width>auto</width><label>Trailer</label>
+				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=trailer&amp;type=$INFO[Window(Home).Property(uraeus.info.type)]&amp;id=$INFO[Window(Home).Property(uraeus.info.id)])</onclick>
+				<visible>$EXP[InfoReady] + !String.IsEmpty(Container(100).ListItem.Trailer)</visible>
+			</control>
+			<!-- Mutes trailers only; sticks until unmuted (preview.toggle_mute) -->
+			<control type="button" id="9005">
+				<width>auto</width>
+				<label>$VAR[TrailerMuteLabel]</label>
+				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=trailer_mute)</onclick>
+				<visible>!String.IsEmpty(Window(Home).Property(uraeus.trailer.active))</visible>
+			</control>
+		</control>
+
+		<control type="grouplist" id="4000">
+			<left>80</left><right>0</right><bottom>0</bottom><height>480</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="out">300</scrolltime>
+			<onup>9000</onup>
+			<include content="Row">
+				<param name="group_id" value="11101"/>
+				<param name="list_id" value="1101"/>
+				<param name="up" value="9000"/>
+				<param name="down" value="11102"/>
+				<param name="label" value="Watch on"/>
+				<param name="layout" value="TileLayout"/>
+				<param name="height" value="300"/>
+				<param name="content" value="$INFO[Window(Home).Property(uraeus.info.providers_url)]"/>
+				<param name="visible" value="!String.IsEmpty(Window(Home).Property(uraeus.info.n_providers))"/>
+			</include>
+			<include content="Row">
+				<param name="group_id" value="11102"/>
+				<param name="list_id" value="1102"/>
+				<param name="up" value="11101"/>
+				<param name="down" value="11103"/>
+				<param name="label" value="Seasons"/>
+				<param name="layout" value="PosterLayout"/>
+				<param name="height" value="480"/>
+				<param name="content" value="$INFO[Window(Home).Property(uraeus.info.seasons_url)]"/>
+				<param name="visible" value="String.IsEqual(Window(Home).Property(uraeus.info.type),tv) + !String.IsEmpty(Window(Home).Property(uraeus.info.n_seasons))"/>
+			</include>
+			<include content="Row">
+				<param name="group_id" value="11103"/>
+				<param name="list_id" value="1103"/>
+				<param name="up" value="11102"/>
+				<param name="down" value="11104"/>
+				<param name="label" value="$INFO[Window(Home).Property(uraeus.info.season),Season ,]"/>
+				<param name="layout" value="LandscapeLayout"/>
+				<param name="height" value="480"/>
+				<param name="content" value="$INFO[Window(Home).Property(uraeus.info.episodes_url)]"/>
+				<param name="visible" value="!String.IsEmpty(Window(Home).Property(uraeus.info.season)) + String.IsEqual(Window(Home).Property(uraeus.info.type),tv)"/>
+			</include>
+			<include content="Row">
+				<param name="group_id" value="11104"/>
+				<param name="list_id" value="1104"/>
+				<param name="up" value="11103"/>
+				<param name="down" value="11105"/>
+				<param name="label" value="Cast"/>
+				<param name="layout" value="CastLayout"/>
+				<param name="height" value="480"/>
+				<param name="content" value="$INFO[Window(Home).Property(uraeus.info.cast_url)]"/>
+				<param name="visible" value="!String.IsEmpty(Window(Home).Property(uraeus.info.n_cast))"/>
+			</include>
+			<include content="Row">
+				<param name="group_id" value="11105"/>
+				<param name="list_id" value="1105"/>
+				<param name="up" value="11104"/>
+				<param name="down" value="1105"/>
+				<param name="label" value="More like this"/>
+				<param name="layout" value="PosterLayout"/>
+				<param name="height" value="480"/>
+				<param name="content" value="$INFO[Window(Home).Property(uraeus.info.similar_url)]"/>
+				<param name="visible" value="!String.IsEmpty(Window(Home).Property(uraeus.info.n_similar))"/>
+			</include>
+		</control>
+		<include>TouchBack</include>
+	</controls>
+</window>

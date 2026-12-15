@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Item layouts for rows and library views -->
+<includes>
+	<!-- 2:3 poster card. Card 232x348, 24px gap -->
+	<include name="PosterLayout">
+		<itemlayout width="264" height="400">
+			<!-- 8px inset so the focus ring (drawn 8px outside the card) is not clipped by the list -->
+			<control type="group">
+				<left>8</left>
+				<control type="image">
+					<left>0</left><top>12</top><width>232</width><height>348</height>
+					<texture colordiffuse="panel_hi" diffuse="x1/mask_poster.png">x1/white.png</texture>
+				</control>
+				<control type="label">
+					<left>16</left><top>32</top><width>200</width><height>300</height>
+					<font>small</font><textcolor>text_dim</textcolor><align>center</align><wrapmultiline>true</wrapmultiline>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Art(poster))</visible>
+				</control>
+				<control type="image">
+					<left>0</left><top>12</top><width>232</width><height>348</height>
+					<texture background="true" diffuse="x1/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+					<aspectratio>scale</aspectratio>
+				</control>
+				<include>WatchedBadge</include>
+			</control>
+		</itemlayout>
+		<focusedlayout width="264" height="400">
+			<!-- 8px inset so the focus ring (drawn 8px outside the card) is not clipped by the list -->
+			<control type="group">
+				<left>8</left>
+				<control type="group">
+					<animation effect="zoom" start="100" end="106" center="116,186" time="160" tween="cubic" easing="out">Focus</animation>
+					<animation effect="zoom" start="106" end="100" center="116,186" time="120">UnFocus</animation>
+					<control type="image">
+						<left>-8</left><top>4</top><width>248</width><height>364</height>
+						<texture border="16" colordiffuse="accent">x1/ring.png</texture>
+						<visible>Control.HasFocus($PARAM[list_id])</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>12</top><width>232</width><height>348</height>
+						<texture colordiffuse="panel_hi" diffuse="x1/mask_poster.png">x1/white.png</texture>
+					</control>
+					<control type="label">
+						<left>16</left><top>32</top><width>200</width><height>300</height>
+						<font>small</font><align>center</align><wrapmultiline>true</wrapmultiline>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>String.IsEmpty(ListItem.Art(poster))</visible>
+					</control>
+					<control type="image">
+						<left>0</left><top>12</top><width>232</width><height>348</height>
+						<texture background="true" diffuse="x1/mask_poster.png">$INFO[ListItem.Art(poster)]</texture>
+						<aspectratio>scale</aspectratio>
+					</control>
+					<include>WatchedBadge</include>
+				</control>
+			</control>
+		</focusedlayout>
+	</include>
+
+	<!-- 16:9 card with progress bar (continue watching, episodes) -->
+	<include name="LandscapeLayout">
+		<itemlayout width="512" height="340">
+			<!-- 8px inset so the focus ring (drawn 8px outside the card) is not clipped by the list -->
+			<control type="group">
+				<left>8</left>
+				<control type="image">
+					<left>0</left><top>12</top><width>480</width><height>270</height>
+					<texture colordiffuse="panel_hi" diffuse="x1/mask_land.png">x1/white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>12</top><width>480</width><height>270</height>
+					<texture background="true" diffuse="x1/mask_land.png">$VAR[LandscapeArt]</texture>
+					<aspectratio>scale</aspectratio>
+				</control>
+				<control type="progress">
+					<left>16</left><top>264</top><width>448</width><height>6</height>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<control type="label">
+					<left>0</left><top>292</top><width>480</width><height>40</height>
+					<font>small</font><textcolor>text_dim</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</control>
+		</itemlayout>
+		<focusedlayout width="512" height="340">
+			<!-- 8px inset so the focus ring (drawn 8px outside the card) is not clipped by the list -->
+			<control type="group">
+				<left>8</left>
+				<control type="image">
+					<left>-8</left><top>4</top><width>496</width><height>286</height>
+					<texture border="16" colordiffuse="accent">x1/ring.png</texture>
+					<visible>Control.HasFocus($PARAM[list_id])</visible>
+				</control>
+				<control type="image">
+					<left>0</left><top>12</top><width>480</width><height>270</height>
+					<texture colordiffuse="panel_hi" diffuse="x1/mask_land.png">x1/white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left><top>12</top><width>480</width><height>270</height>
+					<texture background="true" diffuse="x1/mask_land.png">$VAR[LandscapeArt]</texture>
+					<aspectratio>scale</aspectratio>
+				</control>
+				<control type="progress">
+					<left>16</left><top>264</top><width>448</width><height>6</height>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<control type="label">
+					<left>0</left><top>292</top><width>480</width><height>40</height>
+					<font>small</font>
+					<label>$INFO[ListItem.Label]</label>
+					<scroll>true</scroll>
+				</control>
+			</control>
+		</focusedlayout>
+	</include>
+
+	<!-- App / service launcher tile -->
+	<include name="TileLayout">
+		<itemlayout width="352" height="200">
+			<!-- 8px inset so the focus ring (drawn 8px outside the card) is not clipped by the list -->
+			<control type="group">
+				<left>8</left>
+				<control type="image">
+					<left>0</left><top>12</top><width>320</width><height>180</height>
+					<texture border="16" colordiffuse="$INFO[ListItem.Property(tile_color)]">x1/round.png</texture>
+				</control>
+				<control type="image">
+					<left>60</left><top>47</top><width>200</width><height>110</height>
+					<texture>$INFO[ListItem.Art(icon)]</texture>
+					<aspectratio>keep</aspectratio>
+					<visible>!String.IsEmpty(ListItem.Art(icon))</visible>
+				</control>
+				<control type="label">
+					<left>12</left><top>12</top><width>296</width><height>180</height>
+					<font>body_bold</font><align>center</align>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Art(icon))</visible>
+				</control>
+				<!-- "Sign up" / "Get app" for services the customer doesn't have yet -->
+				<control type="label">
+					<left>12</left><top>140</top><width>296</width><height>40</height>
+					<font>small</font><align>center</align><textcolor>text_dim</textcolor>
+					<label>$INFO[ListItem.Property(badge)]</label>
+					<visible>!String.IsEmpty(ListItem.Property(badge))</visible>
+				</control>
+			</control>
+		</itemlayout>
+		<focusedlayout width="352" height="200">
+			<!-- 8px inset so the focus ring (drawn 8px outside the card) is not clipped by the list -->
+			<control type="group">
+				<left>8</left>
+				<control type="image">
+					<left>-8</left><top>4</top><width>336</width><height>196</height>
+					<texture border="16" colordiffuse="accent">x1/ring.png</texture>
+					<visible>Control.HasFocus($PARAM[list_id])</visible>
+				</control>
+				<control type="image">
+					<left>0</left><top>12</top><width>320</width><height>180</height>
+					<texture border="16" colordiffuse="$INFO[ListItem.Property(tile_color)]">x1/round.png</texture>
+				</control>
+				<control type="image">
+					<left>60</left><top>47</top><width>200</width><height>110</height>
+					<texture>$INFO[ListItem.Art(icon)]</texture>
+					<aspectratio>keep</aspectratio>
+					<visible>!String.IsEmpty(ListItem.Art(icon))</visible>
+				</control>
+				<control type="label">
+					<left>12</left><top>12</top><width>296</width><height>180</height>
+					<font>body_bold</font><align>center</align>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Art(icon))</visible>
+				</control>
+				<!-- "Sign up" / "Get app" for services the customer doesn't have yet -->
+				<control type="label">
+					<left>12</left><top>140</top><width>296</width><height>40</height>
+					<font>small</font><align>center</align><textcolor>text_dim</textcolor>
+					<label>$INFO[ListItem.Property(badge)]</label>
+					<visible>!String.IsEmpty(ListItem.Property(badge))</visible>
+				</control>
+			</control>
+		</focusedlayout>
+	</include>
+
+	<!-- Round cast photo -->
+	<include name="CastLayout">
+		<itemlayout width="232" height="300">
+			<!-- 8px inset so the focus ring (drawn 8px outside the card) is not clipped by the list -->
+			<control type="group">
+				<left>8</left>
+				<control type="image">
+					<left>20</left><top>20</top><width>160</width><height>160</height>
+					<texture colordiffuse="panel_hi" diffuse="x1/mask_circle.png">x1/white.png</texture>
+				</control>
+				<control type="image">
+					<!-- 2:3 like the photo, so the mask isn't stretched (see make_brand.portrait_circle_mask);
+					     the circle inside lands on the 160px placeholder disc at (20,20) -->
+					<left>20</left><top>4</top><width>160</width><height>240</height>
+					<texture background="true" diffuse="x1/mask_portrait_circle.png">$INFO[ListItem.Art(thumb)]</texture>
+					<aspectratio>stretch</aspectratio>
+				</control>
+				<control type="label">
+					<left>0</left><top>192</top><width>200</width><height>36</height>
+					<font>tiny</font><align>center</align>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="label">
+					<left>0</left><top>226</top><width>200</width><height>36</height>
+					<font>tiny</font><textcolor>text_dim</textcolor><align>center</align>
+					<label>$INFO[ListItem.Label2]</label>
+				</control>
+			</control>
+		</itemlayout>
+		<focusedlayout width="232" height="300">
+			<!-- 8px inset so the focus ring (drawn 8px outside the card) is not clipped by the list -->
+			<control type="group">
+				<left>8</left>
+				<control type="image">
+					<left>12</left><top>12</top><width>176</width><height>176</height>
+					<texture colordiffuse="accent" diffuse="x1/mask_circle.png">x1/white.png</texture>
+					<visible>Control.HasFocus($PARAM[list_id])</visible>
+				</control>
+				<control type="image">
+					<left>20</left><top>20</top><width>160</width><height>160</height>
+					<texture colordiffuse="panel_hi" diffuse="x1/mask_circle.png">x1/white.png</texture>
+				</control>
+				<control type="image">
+					<!-- 2:3 like the photo, so the mask isn't stretched (see make_brand.portrait_circle_mask);
+					     the circle inside lands on the 160px placeholder disc at (20,20) -->
+					<left>20</left><top>4</top><width>160</width><height>240</height>
+					<texture background="true" diffuse="x1/mask_portrait_circle.png">$INFO[ListItem.Art(thumb)]</texture>
+					<aspectratio>stretch</aspectratio>
+				</control>
+				<control type="label">
+					<left>0</left><top>192</top><width>200</width><height>36</height>
+					<font>tiny</font><align>center</align>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+				<control type="label">
+					<left>0</left><top>226</top><width>200</width><height>36</height>
+					<font>tiny</font><textcolor>text_dim</textcolor><align>center</align>
+					<label>$INFO[ListItem.Label2]</label>
+				</control>
+			</control>
+		</focusedlayout>
+	</include>
+
+	<include name="WatchedBadge">
+		<control type="image">
+			<left>188</left><top>24</top><width>32</width><height>32</height>
+			<texture colordiffuse="accent">x1/icons/check.png</texture>
+			<visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+		</control>
+	</include>
+
+	<variable name="LandscapeArt">
+		<value condition="!String.IsEmpty(ListItem.Art(thumb)) + String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+
+	<!--
+	  One row = a group (header + list). Rows sit in a vertical grouplist.
+	    group_id / list_id : ids (group ids must be unique too)
+	    up / down          : group id of the row above / below (Kodi skips hidden rows)
+	    content            : plugin/library path
+	    layout             : PosterLayout | LandscapeLayout | TileLayout | CastLayout
+	    height             : full row height incl. header (1080p units). Keep every
+	                         row after the first equal to the grouplist height so
+	                         scrolling lands cleanly on one row at a time.
+	-->
+	<include name="Row">
+		<param name="group_id"/>
+		<param name="list_id"/>
+		<param name="up"/>
+		<param name="down"/>
+		<param name="content"/>
+		<param name="label"/>
+		<param name="layout" default="PosterLayout"/>
+		<param name="height" default="480"/>
+		<param name="visible" default="true"/>
+		<definition>
+			<control type="group" id="$PARAM[group_id]">
+				<height>$PARAM[height]</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="label">
+					<left>24</left><top>20</top><width>1600</width><height>48</height>
+					<font>row_title</font>
+					<label>$PARAM[label]</label>
+				</control>
+				<control type="list" id="$PARAM[list_id]">
+					<left>16</left><top>72</top><right>0</right><bottom>0</bottom>
+					<orientation>horizontal</orientation>
+					<focusposition>0</focusposition>
+					<movement>3</movement>
+					<scrolltime tween="cubic" easing="out">260</scrolltime>
+					<onup>$PARAM[up]</onup>
+					<ondown>$PARAM[down]</ondown>
+					<!-- Uraeus items run as actions; anything else (library, Jellyfin) keeps Kodi's default play/open -->
+					<onclick condition="String.StartsWith(ListItem.FolderPath,plugin://plugin.video.uraeus/)">RunPlugin($ESCINFO[ListItem.FolderPath])</onclick>
+					<include content="$PARAM[layout]">
+						<param name="list_id" value="$PARAM[list_id]"/>
+					</include>
+					<content target="videos">$PARAM[content]</content>
+				</control>
+			</control>
+		</definition>
+	</include>
+</includes>

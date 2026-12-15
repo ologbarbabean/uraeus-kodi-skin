@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Player process info: what the player is doing right now (OSD info button, or "o"). -->
+<window type="dialog">
+	<zorder>1</zorder>
+	<visible>Player.HasVideo</visible>
+	<include>DialogZoom</include>
+	<controls>
+		<control type="group">
+			<left>80</left><top>80</top><width>1240</width><height>680</height>
+			<control type="image">
+				<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+				<texture border="16" colordiffuse="E6141210">x1/round.png</texture>
+			</control>
+			<control type="label">
+				<left>40</left><top>24</top><width>1160</width><height>60</height>
+				<font>title</font><label>Playback details</label>
+			</control>
+			<control type="grouplist">
+				<left>40</left><top>100</top><width>1160</width><height>560</height>
+				<itemgap>2</itemgap>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>Video decoder</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>$INFO[Player.Process(videodecoder)]$INFO[Player.Process(videohwdecoder), (,)]</label></control>
+				</control>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>Pixel format</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>$INFO[Player.Process(pixformat)]</label></control>
+				</control>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>Deinterlace</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>$INFO[Player.Process(deintmethod)]</label></control>
+				</control>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>Video</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>$INFO[Player.Process(videowidth)]$INFO[Player.Process(videoheight),x,]$INFO[Player.Process(videofps), @ , fps]$INFO[Player.Process(videodar),  •  DAR ,]</label></control>
+				</control>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>Audio decoder</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>$INFO[Player.Process(audiodecoder)]</label></control>
+				</control>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>Audio</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>$INFO[Player.Process(audiochannels)]$INFO[Player.Process(audiosamplerate),  •  , Hz]$INFO[Player.Process(audiobitspersample),  •  , bit]</label></control>
+				</control>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>Screen</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>$INFO[System.ScreenResolution]</label></control>
+				</control>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>Buffer</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>$INFO[Player.CacheLevel,,%]$INFO[Player.ProgressCache,  •  , % of the file cached]</label></control>
+				</control>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>Speed</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>$INFO[Player.PlaySpeed,,x]</label></control>
+				</control>
+				<control type="group"><height>52</height>
+					<control type="label"><left>0</left><width>300</width><height>52</height><font>small</font><textcolor>text_dim</textcolor><label>System</label></control>
+					<control type="label"><left>320</left><width>840</width><height>52</height><font>small</font><label>CPU $INFO[System.CPUUsage]  •  RAM $INFO[System.Memory(used.percent)]</label></control>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

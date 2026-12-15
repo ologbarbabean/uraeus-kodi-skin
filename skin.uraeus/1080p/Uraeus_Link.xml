@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Link dialog (plugin.video.uraeus linkdialog.py): every web address shows a QR code and a
+     short, typeable form. Window properties: title, body, code, short, qr, caption,
+     button1..3, progress, progress_text. -->
+<window type="dialog">
+	<defaultcontrol always="true">10</defaultcontrol>
+	<include>DialogZoom</include>
+	<controls>
+		<include content="DialogFrame">
+			<param name="w" value="1300"/>
+			<param name="h" value="640"/>
+			<include content="DialogHeading">
+				<param name="label" value="$INFO[Window.Property(title)]"/>
+			</include>
+			<!-- left: what to do -->
+			<control type="textbox">
+				<left>48</left><top>110</top><width>760</width><height>150</height>
+				<font>body</font><textcolor>text</textcolor>
+				<label>$INFO[Window.Property(body)]</label>
+			</control>
+			<control type="label">
+				<left>48</left><top>262</top><width>760</width><height>56</height>
+				<font>large</font><textcolor>accent</textcolor>
+				<label>$INFO[Window.Property(short)]</label>
+			</control>
+			<control type="label">
+				<left>48</left><top>336</top><width>760</width><height>40</height>
+				<font>small</font><textcolor>text_dim</textcolor>
+				<label>Then enter this code:</label>
+				<visible>!String.IsEmpty(Window.Property(code))</visible>
+			</control>
+			<control type="label">
+				<left>48</left><top>376</top><width>760</width><height>90</height>
+				<font>hero</font><textcolor>text</textcolor>
+				<label>$INFO[Window.Property(code)]</label>
+				<visible>!String.IsEmpty(Window.Property(code))</visible>
+			</control>
+			<control type="progress">
+				<left>48</left><top>478</top><width>760</width><height>8</height>
+				<info>Window.Property(progress)</info>
+				<visible>!String.IsEmpty(Window.Property(progress))</visible>
+			</control>
+			<!-- right: QR code on its own light square -->
+			<control type="image">
+				<left>872</left><top>110</top><width>380</width><height>380</height>
+				<texture>$INFO[Window.Property(qr)]</texture>
+				<aspectratio>keep</aspectratio>
+				<visible>!String.IsEmpty(Window.Property(qr))</visible>
+			</control>
+			<control type="label">
+				<left>872</left><top>498</top><width>380</width><height>40</height>
+				<align>center</align>
+				<font>small</font><textcolor>sand</textcolor>
+				<label>$INFO[Window.Property(caption)]</label>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>48</left><bottom>40</bottom><width>808</width><height>72</height>
+				<orientation>horizontal</orientation>
+				<itemgap>12</itemgap>
+				<control type="button" id="10">
+					<width>auto</width><align>center</align><textoffsetx>20</textoffsetx>
+					<label>$INFO[Window.Property(button1)]</label>
+					<visible>!String.IsEmpty(Window.Property(button1))</visible>
+				</control>
+				<control type="button" id="11">
+					<width>auto</width><align>center</align><textoffsetx>20</textoffsetx>
+					<label>$INFO[Window.Property(button2)]</label>
+					<visible>!String.IsEmpty(Window.Property(button2))</visible>
+				</control>
+				<control type="button" id="12">
+					<width>auto</width><align>center</align><textoffsetx>20</textoffsetx>
+					<label>$INFO[Window.Property(button3)]</label>
+					<visible>!String.IsEmpty(Window.Property(button3))</visible>
+				</control>
+			</control>
+		</include>
+	</controls>
+</window>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Context menu. Kodi positions this window itself (centred / near the item), sizes
+  background 999 to the buttons, and clones template button 1000 into grouplist 996.
+-->
+<window>
+	<defaultcontrol always="true">996</defaultcontrol>
+	<include>DialogZoom</include>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+	</coordinates>
+	<controls>
+		<control type="image">
+			<left>-1920</left><top>-1080</top><width>5760</width><height>3240</height>
+			<texture colordiffuse="shade">x1/white.png</texture>
+		</control>
+		<control type="button">
+			<left>-1920</left><top>-1080</top><width>5760</width><height>3240</height>
+			<texturefocus/><texturenofocus/>
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<control type="image" id="999">
+				<left>-24</left><top>-24</top><width>608</width><height>780</height>
+				<texture border="16" colordiffuse="panel">x1/round.png</texture>
+			</control>
+			<control type="grouplist" id="996">
+				<left>0</left><top>0</top><width>560</width>
+				<height max="780">auto</height>
+				<itemgap>8</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+			</control>
+		</control>
+		<control type="button" id="1000">
+			<width>560</width>
+			<height>72</height>
+			<align>left</align>
+			<texturenofocus/>
+		</control>
+	</controls>
+</window>

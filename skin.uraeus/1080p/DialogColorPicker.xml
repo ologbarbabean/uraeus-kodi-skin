@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Colour picker (e.g. subtitle text colour). Ids from Kodi's GUIDialogColorPicker. -->
+<window>
+	<defaultcontrol always="true">6</defaultcontrol>
+	<include>DialogZoom</include>
+	<controls>
+		<include content="DialogFrame">
+			<param name="w" value="1200"/>
+			<param name="h" value="820"/>
+			<include content="DialogHeading"/>
+			<control type="label" id="2">
+				<left>48</left><top>92</top><right>48</right><height>36</height>
+				<font>tiny</font><textcolor>text_dim</textcolor>
+			</control>
+			<control type="panel" id="6">
+				<left>40</left><top>140</top><right>40</right><height>540</height>
+				<orientation>vertical</orientation><ondown>7</ondown>
+				<itemlayout width="140" height="180">
+					<control type="image">
+						<left>20</left><top>10</top><width>100</width><height>100</height>
+						<texture colordiffuse="$INFO[ListItem.Label2]" diffuse="x1/mask_circle.png">x1/white.png</texture>
+					</control>
+					<control type="label">
+						<left>0</left><top>116</top><width>140</width><height>56</height>
+						<font>tiny</font><align>center</align><textcolor>text_dim</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="140" height="180">
+					<control type="image">
+						<left>12</left><top>2</top><width>116</width><height>116</height>
+						<texture colordiffuse="accent" diffuse="x1/mask_circle.png">x1/white.png</texture>
+						<visible>Control.HasFocus(6)</visible>
+					</control>
+					<control type="image">
+						<left>20</left><top>10</top><width>100</width><height>100</height>
+						<texture colordiffuse="$INFO[ListItem.Label2]" diffuse="x1/mask_circle.png">x1/white.png</texture>
+					</control>
+					<control type="label">
+						<left>0</left><top>116</top><width>140</width><height>56</height>
+						<font>tiny</font><align>center</align>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>48</left><bottom>36</bottom><right>48</right><height>72</height>
+				<orientation>horizontal</orientation><align>right</align>
+				<onup>6</onup>
+				<include content="DialogButton"><param name="id" value="7"/><param name="label" value="$LOCALIZE[222]"/></include>
+			</control>
+		</include>
+	</controls>
+</window>
