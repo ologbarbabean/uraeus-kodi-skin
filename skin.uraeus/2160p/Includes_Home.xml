@@ -61,8 +61,8 @@
 				<param name="onclick" value="RunPlugin(plugin://plugin.video.uraeus/?action=tab&amp;name=mylist)"/>
 			</include>
 			<include content="TopMenuButton">
-				<param name="id" value="9005"/><param name="label" value="Library"/>
-				<param name="onclick" value="ActivateWindow(Videos,root)"/>
+				<param name="id" value="9005"/><param name="label" value="Library"/><param name="tab" value="library"/>
+				<param name="onclick" value="RunPlugin(plugin://plugin.video.uraeus/?action=tab&amp;name=library)"/>
 			</include>
 			<include content="TopMenuIcon">
 				<param name="id" value="9010"/><param name="icon" value="x2/icons/search.png"/>
@@ -97,6 +97,10 @@
 	</variable>
 	<variable name="TabColor_mylist">
 		<value condition="String.IsEqual(Window(Home).Property(uraeus.tab),mylist)">accent</value>
+		<value>text_dim</value>
+	</variable>
+	<variable name="TabColor_library">
+		<value condition="String.IsEqual(Window(Home).Property(uraeus.tab),library)">accent</value>
 		<value>text_dim</value>
 	</variable>
 	<variable name="TabColor_none">
