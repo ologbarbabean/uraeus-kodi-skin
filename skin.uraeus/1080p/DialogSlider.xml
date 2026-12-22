@@ -7,13 +7,13 @@
 			<param name="w" value="900"/>
 			<param name="h" value="240"/>
 			<control type="label" id="10">
-				<left>48</left><top>28</top><width>600</width><height>56</height><font>label</font>
+				<left>48</left><top>28</top><width>390</width><height>56</height><font>label</font>
 			</control>
 			<control type="label" id="12">
-				<right>48</right><top>28</top><width>200</width><height>56</height><align>right</align><font>label</font>
+				<right>48</right><top>28</top><width>400</width><height>56</height><align>right</align><font>label</font>
 			</control>
 			<control type="slider" id="11">
-				<left>48</left><top>140</top><right>48</right><height>16</height>
+				<left>48</left><top>132</top><right>48</right><height>32</height>
 			</control>
 		</include>
 	</controls>

@@ -31,11 +31,12 @@
 				<onclick>PlayerControl(Play)</onclick>
 			</control>
 			<control type="slider" id="697">
-				<left>168</left><top>1460</top><width>3504</width><height>92</height>
+				<left>168</left><top>1462</top><width>3504</width><height>92</height>
 				<action>seek</action>
-				<texturesliderbar/>
-				<textureslidernib colordiffuse="accent">x2/pill.png</textureslidernib>
-				<textureslidernibfocus colordiffuse="accent">x2/pill.png</textureslidernibfocus>
+				<!-- unseen, but the knob is sized from it: leave it out and the knob fills the screen -->
+				<texturesliderbar border="32" colordiffuse="00FFFFFF">x2/slider_bar.png</texturesliderbar>
+				<textureslidernib colordiffuse="accent">x2/slider_nib.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="accent">x2/slider_nib.png</textureslidernibfocus>
 			</control>
 		</control>
 		<control type="grouplist" id="200">

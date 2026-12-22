@@ -73,11 +73,11 @@
 		<aligny>center</aligny>
 		<texturefocus border="32" colordiffuse="accent">x2/round.png</texturefocus>
 		<texturenofocus border="32" colordiffuse="panel_hi">x2/round.png</texturenofocus>
-		<texturesliderbar border="8" colordiffuse="44FFFFFF">x2/bar.png</texturesliderbar>
-		<textureslidernib colordiffuse="text">x2/bar.png</textureslidernib>
-		<textureslidernibfocus colordiffuse="focus_text">x2/bar.png</textureslidernibfocus>
+		<texturesliderbar border="32" colordiffuse="44FFFFFF">x2/slider_bar.png</texturesliderbar>
+		<textureslidernib colordiffuse="text">x2/slider_nib.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="focus_text">x2/slider_nib.png</textureslidernibfocus>
 		<sliderwidth>600</sliderwidth>
-		<sliderheight>32</sliderheight>
+		<sliderheight>64</sliderheight>
 	</default>
 	<default type="edit">
 		<height>144</height>
@@ -123,10 +123,13 @@
 		<midtexture border="8" colordiffuse="accent">x2/bar.png</midtexture>
 	</default>
 	<default type="slider">
-		<height>16</height>
-		<texturesliderbar border="8" colordiffuse="33FFFFFF">x2/bar.png</texturesliderbar>
-		<textureslidernib colordiffuse="text">x2/pill.png</textureslidernib>
-		<textureslidernibfocus colordiffuse="accent">x2/pill.png</textureslidernibfocus>
+		<!-- Kodi's default is vertical: that blows the knob up to the full width and ignores left/right.
+		     The knob is drawn at bar height, so both textures are 32 high (the track is 8 of them). -->
+		<orientation>horizontal</orientation>
+		<height>64</height>
+		<texturesliderbar border="32" colordiffuse="33FFFFFF">x2/slider_bar.png</texturesliderbar>
+		<textureslidernib colordiffuse="text">x2/slider_nib.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="accent">x2/slider_nib.png</textureslidernibfocus>
 	</default>
 	<default type="scrollbar">
 		<width>16</width>
