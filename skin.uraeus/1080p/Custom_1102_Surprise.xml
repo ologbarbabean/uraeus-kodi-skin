@@ -17,6 +17,12 @@
 			<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=surprise)</onclick>
 			<ondown>11211</ondown>
 		</control>
+		<!-- the first picks can take several seconds: show that something is happening -->
+		<control type="group">
+			<left>936</left><top>516</top><width>48</width><height>48</height>
+			<visible>Container(1211).IsUpdating + Container(1212).IsUpdating</visible>
+			<include>BusySpinner</include>
+		</control>
 		<control type="grouplist" id="4000">
 			<left>80</left><top>120</top><right>0</right><bottom>0</bottom>
 			<orientation>vertical</orientation>

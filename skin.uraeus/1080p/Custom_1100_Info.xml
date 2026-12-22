@@ -41,33 +41,39 @@
 			<ondown>11101</ondown>
 			<!-- Your player (Uraeus settings > Player): hands Play to the add-on the customer chose -->
 			<control type="button" id="9006">
+				<include>BackOnePage</include>
 				<width>auto</width><label>Play</label>
 				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=play&amp;type=$INFO[Window(Home).Property(uraeus.info.type)]&amp;id=$INFO[Window(Home).Property(uraeus.info.id)])</onclick>
 				<visible>!String.IsEmpty(Window(Home).Property(uraeus.player.name))</visible>
 			</control>
 			<control type="button" id="9001">
+				<include>BackOnePage</include>
 				<width>auto</width><label>Where to watch</label>
 				<onclick condition="!String.IsEmpty(Window(Home).Property(uraeus.info.n_providers))">SetFocus(1101)</onclick>
 				<onclick condition="String.IsEmpty(Window(Home).Property(uraeus.info.n_providers))">Notification(Uraeus,$INFO[Window(Home).Property(uraeus.info.watch_note)],4000)</onclick>
 			</control>
 			<control type="button" id="9002">
+				<include>BackOnePage</include>
 				<width>auto</width>
 				<label>$VAR[WatchlistLabel]</label>
 				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=watchlist_toggle&amp;type=$INFO[Window(Home).Property(uraeus.info.type)]&amp;id=$INFO[Window(Home).Property(uraeus.info.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(uraeus.trakt.authed),true)</visible>
 			</control>
 			<control type="button" id="9003">
+				<include>BackOnePage</include>
 				<width>auto</width><label>Mark watched</label>
 				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=mark_watched&amp;type=$INFO[Window(Home).Property(uraeus.info.type)]&amp;id=$INFO[Window(Home).Property(uraeus.info.id)])</onclick>
 				<visible>String.IsEqual(Window(Home).Property(uraeus.trakt.authed),true)</visible>
 			</control>
 			<control type="button" id="9004">
+				<include>BackOnePage</include>
 				<width>auto</width><label>Trailer</label>
 				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=trailer&amp;type=$INFO[Window(Home).Property(uraeus.info.type)]&amp;id=$INFO[Window(Home).Property(uraeus.info.id)])</onclick>
 				<visible>$EXP[InfoReady] + !String.IsEmpty(Container(100).ListItem.Trailer)</visible>
 			</control>
 			<!-- Mutes trailers only; sticks until unmuted (preview.toggle_mute) -->
 			<control type="button" id="9005">
+				<include>BackOnePage</include>
 				<width>auto</width>
 				<label>$VAR[TrailerMuteLabel]</label>
 				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=trailer_mute)</onclick>

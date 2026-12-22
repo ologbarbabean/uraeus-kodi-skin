@@ -1,24 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Power menu -->
+<!-- Power menu. Android boxes only offer Exit, so their panel is short; no developer items here. -->
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<include>DialogZoom</include>
 	<controls>
-		<include content="DialogFrame">
+		<include content="DialogFrame" condition="System.Platform.Android">
 			<param name="w" value="560"/>
-			<param name="h" value="560"/>
+			<param name="h" value="236"/>
 			<control type="label">
 				<left>48</left><top>28</top><right>48</right><height>64</height>
 				<font>title</font><label>$LOCALIZE[33060]</label>
 			</control>
 			<control type="grouplist" id="9000">
-				<left>48</left><top>112</top><right>48</right><height>420</height>
+				<left>48</left><top>112</top><right>48</right><height>320</height>
 				<itemgap>12</itemgap>
 				<control type="button" id="9001"><width>464</width><label>$LOCALIZE[13012]</label><onclick>Quit()</onclick><visible>System.ShowExitButton</visible></control>
 				<control type="button" id="9002"><width>464</width><label>$LOCALIZE[13016]</label><onclick>Powerdown()</onclick><visible>System.CanPowerDown</visible></control>
 				<control type="button" id="9003"><width>464</width><label>$LOCALIZE[13011]</label><onclick>Suspend()</onclick><visible>System.CanSuspend</visible></control>
 				<control type="button" id="9004"><width>464</width><label>$LOCALIZE[13013]</label><onclick>Reset()</onclick><visible>System.CanReboot</visible></control>
-				<control type="button" id="9005"><width>464</width><label>Reload skin</label><onclick>ReloadSkin()</onclick></control>
+			</control>
+		</include>
+		<include content="DialogFrame" condition="!System.Platform.Android">
+			<param name="w" value="560"/>
+			<param name="h" value="460"/>
+			<control type="label">
+				<left>48</left><top>28</top><right>48</right><height>64</height>
+				<font>title</font><label>$LOCALIZE[33060]</label>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>48</left><top>112</top><right>48</right><height>320</height>
+				<itemgap>12</itemgap>
+				<control type="button" id="9001"><width>464</width><label>$LOCALIZE[13012]</label><onclick>Quit()</onclick><visible>System.ShowExitButton</visible></control>
+				<control type="button" id="9002"><width>464</width><label>$LOCALIZE[13016]</label><onclick>Powerdown()</onclick><visible>System.CanPowerDown</visible></control>
+				<control type="button" id="9003"><width>464</width><label>$LOCALIZE[13011]</label><onclick>Suspend()</onclick><visible>System.CanSuspend</visible></control>
+				<control type="button" id="9004"><width>464</width><label>$LOCALIZE[13013]</label><onclick>Reset()</onclick><visible>System.CanReboot</visible></control>
 			</control>
 		</include>
 	</controls>

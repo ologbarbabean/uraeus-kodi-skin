@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Scrubbing (plugin.video.uraeus playerui.py moves 301, 302, 303, 310 and 312). Window
+     properties: target, offset, now, left, sheet (a sheet of preview pictures, shown through
+     the list's clipping, moved so the right one is in view). -->
+<window type="dialog">
+	<controls>
+		<control type="image">
+			<left>0</left><right>0</right><bottom>0</bottom><height>640</height>
+			<texture colordiffuse="E6080705">x1/grad_down.png</texture>
+		</control>
+		<include>PlayerTitle</include>
+		<control type="image" id="300">
+			<left>84</left><top>936</top><width>1752</width><height>8</height>
+			<texture border="4" colordiffuse="40D8C29D">x1/bar.png</texture>
+		</control>
+		<control type="progress">
+			<left>84</left><top>936</top><width>1752</width><height>8</height>
+			<info>Player.ProgressCache</info>
+			<texturebg/>
+			<midtexture border="4" colordiffuse="59D8C29D">x1/bar.png</midtexture>
+		</control>
+		<control type="group">
+			<visible>!String.IsEmpty(Window.Property(target))</visible>
+			<control type="image" id="301">
+				<left>84</left><top>936</top><width>1</width><height>8</height>
+				<texture colordiffuse="accent">x1/white.png</texture>
+			</control>
+			<!-- where the video still is -->
+			<control type="image" id="302">
+				<left>84</left><top>930</top><width>3</width><height>20</height>
+				<texture colordiffuse="text">x1/white.png</texture>
+			</control>
+			<control type="group" id="303">
+				<left>84</left><top>919</top><width>42</width><height>42</height>
+				<control type="image">
+					<left>0</left><top>0</top><width>42</width><height>42</height>
+					<texture colordiffuse="40D4A537">x1/pill.png</texture>
+				</control>
+				<control type="image">
+					<left>6</left><top>6</top><width>30</width><height>30</height>
+					<texture colordiffuse="FFE8C96A">x1/pill.png</texture>
+				</control>
+			</control>
+			<control type="group" id="310">
+				<left>84</left><top>622</top><width>390</width><height>290</height>
+				<control type="group">
+					<left>0</left><top>0</top><width>390</width><height>222</height>
+					<visible>!String.IsEmpty(Window.Property(sheet))</visible>
+					<control type="image">
+						<left>0</left><top>0</top><width>390</width><height>222</height>
+						<texture colordiffuse="accent">x1/white.png</texture>
+					</control>
+					<control type="grouplist" id="311">
+						<left>3</left><top>3</top><width>384</width><height>216</height>
+						<control type="group">
+							<width>384</width><height>216</height>
+							<control type="image" id="312">
+								<left>0</left><top>0</top><width>3840</width><height>2160</height>
+								<texture>$INFO[Window.Property(sheet)]</texture>
+								<aspectratio>stretch</aspectratio>
+							</control>
+						</control>
+					</control>
+				</control>
+				<!-- subtitles are drawn right behind the time -->
+				<control type="image">
+					<left>60</left><top>232</top><width>290</width><height>56</height>
+					<texture border="16" colordiffuse="F00F0D0A">x1/round.png</texture>
+					<visible>VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled</visible>
+				</control>
+				<control type="label">
+					<left>0</left><top>234</top><width>215</width><height>50</height>
+					<align>right</align><aligny>center</aligny><font>title</font>
+					<label>$INFO[Window.Property(target)]</label>
+				</control>
+				<control type="label">
+					<left>230</left><top>238</top><width>160</width><height>50</height>
+					<aligny>center</aligny><font>small</font><textcolor>FFE8C96A</textcolor>
+					<label>$INFO[Window.Property(offset)]</label>
+				</control>
+			</control>
+		</control>
+		<control type="label">
+			<left>84</left><top>966</top><width>400</width><height>36</height>
+			<font>small</font><textcolor>sand</textcolor>
+			<label>$INFO[Window.Property(now)]</label>
+		</control>
+		<control type="label">
+			<right>84</right><top>966</top><width>400</width><height>36</height>
+			<align>right</align><font>small</font><textcolor>sand</textcolor>
+			<label>$INFO[Window.Property(left)]</label>
+		</control>
+		<control type="grouplist">
+			<left>0</left><top>1010</top><right>0</right><height>40</height>
+			<orientation>horizontal</orientation><align>center</align><itemgap>10</itemgap>
+			<include content="PlayerHint"><param name="key" value="&lt;  &gt;"/><param name="text" value="Hold to glide"/></include>
+			<include content="PlayerHint"><param name="key" value="OK"/><param name="text" value="Jump here"/></include>
+			<include content="PlayerHint"><param name="key" value="BACK"/><param name="text" value="Cancel"/><param name="width" value="84"/></include>
+		</control>
+	</controls>
+</window>

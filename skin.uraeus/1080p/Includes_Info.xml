@@ -22,18 +22,18 @@
 					<visible>String.IsEmpty($PARAM[item].Art(clearlogo))</visible>
 				</control>
 				<control type="label">
-					<width>1200</width><height>40</height>
+					<width>1100</width><height>40</height>
 					<font>body_bold</font><textcolor>text_dim</textcolor>
 					<label>$INFO[$PARAM[item].Year]$INFO[$PARAM[item].Rating,  •  ,/10]$INFO[$PARAM[item].Mpaa,  •  ,]$INFO[$PARAM[item].Duration(mins),  •  , min]$INFO[$PARAM[item].Genre,  •  ,]</label>
 				</control>
 				<control type="label">
-					<width>1200</width><height>36</height>
+					<width>1100</width><height>36</height>
 					<font>small</font><textcolor>text_dim</textcolor><label>$INFO[$PARAM[item].Tagline]</label>
 					<visible>!String.IsEmpty($PARAM[item].Tagline)</visible>
 				</control>
 				<!-- No autoscroll: a scrolling textbox draws past its own edges -->
 				<control type="textbox">
-					<width>1000</width><height>105</height>
+					<width>1000</width><height>144</height>
 					<font>body</font><textcolor>text</textcolor>
 					<label>$INFO[$PARAM[item].Plot]</label>
 				</control>
@@ -65,12 +65,12 @@
 				<visible>String.IsEmpty(Window(Home).Property(uraeus.info.pre_clearlogo))</visible>
 			</control>
 			<control type="label">
-				<width>1200</width><height>40</height>
+				<width>1100</width><height>40</height>
 				<font>body_bold</font><textcolor>text_dim</textcolor>
 				<label>$INFO[Window(Home).Property(uraeus.info.pre_meta)]</label>
 			</control>
 			<control type="textbox">
-				<width>1000</width><height>105</height>
+				<width>1000</width><height>144</height>
 				<font>body</font><textcolor>text</textcolor>
 				<label>$INFO[Window(Home).Property(uraeus.info.pre_plot)]</label>
 			</control>

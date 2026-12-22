@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<controls>
+		<!-- playerui.py repaint(): makes Kodi redraw after one of its screens closes -->
+		<control type="image">
+			<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+			<texture colordiffuse="02000000">x1/white.png</texture>
+			<visible>!String.IsEmpty(Window(Home).Property(uraeus.repaint))</visible>
+		</control>
 		<control type="group">
 			<centerleft>50%</centerleft><centertop>50%</centertop><width>64</width><height>64</height>
 			<visible>Player.Caching</visible>

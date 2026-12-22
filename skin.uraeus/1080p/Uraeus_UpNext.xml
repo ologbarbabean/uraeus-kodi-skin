@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Up next card (plugin.video.uraeus playerui.py). Window properties: name, count, ring. -->
+<window type="dialog">
+	<include>WindowFade</include>
+	<controls>
+		<control type="group">
+			<right>48</right><top>60</top><width>630</width><height>144</height>
+			<control type="image">
+				<texture border="16" colordiffuse="73D4A537">x1/round.png</texture>
+			</control>
+			<control type="image">
+				<left>2</left><top>2</top><right>2</right><bottom>2</bottom>
+				<texture border="15" colordiffuse="FF0F0D0A">x1/round.png</texture>
+			</control>
+			<control type="image">
+				<left>27</left><top>27</top><width>90</width><height>90</height>
+				<texture colordiffuse="accent">x1/count/$INFO[Window.Property(ring)].png</texture>
+			</control>
+			<control type="label">
+				<left>27</left><top>27</top><width>90</width><height>90</height>
+				<align>center</align><aligny>center</aligny>
+				<font>row_title</font><textcolor>FFE8C96A</textcolor>
+				<label>$INFO[Window.Property(count)]</label>
+			</control>
+			<control type="label">
+				<left>144</left><top>20</top><width>460</width><height>28</height>
+				<font>tiny</font><textcolor>accent</textcolor>
+				<label>[UPPERCASE]Next episode[/UPPERCASE]</label>
+			</control>
+			<control type="label">
+				<left>144</left><top>50</top><width>460</width><height>42</height>
+				<font>label</font>
+				<label>$INFO[Window.Property(name)]</label>
+			</control>
+			<control type="label">
+				<left>144</left><top>96</top><width>460</width><height>32</height>
+				<font>tiny</font><textcolor>sand</textcolor>
+				<label>OK to play now · Back to stay</label>
+			</control>
+		</control>
+	</controls>
+</window>

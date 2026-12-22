@@ -1,44 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- The player's shared parts (v2, 2026-12-21): a thin timeline and the title. Nothing here shows
+     during playback until a key is pressed. -->
 <includes>
 	<include name="PlayerTitle">
+		<control type="image">
+			<left>0</left><top>0</top><right>0</right><height>255</height>
+			<texture colordiffuse="shade">x1/grad_up.png</texture>
+		</control>
 		<control type="label">
-			<left>104</left><top>48</top><width>1400</width><height>64</height>
+			<left>84</left><top>56</top><width>1400</width><height>30</height>
+			<font>tiny</font><textcolor>sand</textcolor>
+			<label>$VAR[PlayerShowVar]</label>
+		</control>
+		<control type="label">
+			<left>84</left><top>90</top><width>1500</width><height>60</height>
 			<font>title</font>
-			<label>$VAR[PlayerTitleVar]</label>
+			<label>$INFO[VideoPlayer.Title]</label>
 		</control>
-		<control type="label">
-			<left>104</left><top>112</top><width>1400</width><height>40</height>
-			<font>small</font><textcolor>text_dim</textcolor>
-			<label>$INFO[VideoPlayer.Title,,]$INFO[VideoPlayer.Year,  •  ,]</label>
-			<visible>VideoPlayer.Content(episodes)</visible>
-		</control>
-		<include>Clock</include>
 	</include>
 
-	<variable name="PlayerTitleVar">
-		<value condition="VideoPlayer.Content(episodes)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  S,]$INFO[VideoPlayer.Episode,E,]</value>
-		<value>$INFO[VideoPlayer.Title]</value>
+	<variable name="PlayerShowVar">
+		<value condition="VideoPlayer.Content(episodes)">[UPPERCASE]$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  ·  S]$INFO[VideoPlayer.Episode, E][/UPPERCASE]</value>
+		<value>$INFO[VideoPlayer.Year]</value>
 	</variable>
 
-	<include name="PlayerProgress">
-		<control type="label">
-			<left>104</left><top>852</top><width>300</width><height>40</height>
-			<font>small</font><label>$INFO[Player.Time]</label>
-		</control>
-		<control type="label">
-			<right>104</right><top>852</top><width>500</width><height>40</height>
-			<font>small</font><align>right</align>
-			<label>$INFO[Player.Duration]$INFO[Player.FinishTime,  •  ends ,]</label>
-		</control>
-		<control type="progress">
-			<left>104</left><top>900</top><width>1712</width><height>10</height>
-			<info>Player.ProgressCache</info>
-			<midtexture border="4" colordiffuse="44FFFFFF">x1/bar.png</midtexture>
-		</control>
-		<control type="progress">
-			<left>104</left><top>900</top><width>1712</width><height>10</height>
-			<info>Player.Progress</info>
-			<texturebg/>
-		</control>
+	<!-- Where the video is now, with the time gone and the time left under it -->
+	<include name="PlayerTimeline">
+		<param name="top" default="936"/>
+		<definition>
+			<control type="group">
+				<left>84</left><top>$PARAM[top]</top><width>1752</width><height>70</height>
+				<control type="image">
+					<left>0</left><top>0</top><width>1752</width><height>8</height>
+					<texture border="4" colordiffuse="40D8C29D">x1/bar.png</texture>
+				</control>
+				<control type="progress">
+					<left>0</left><top>0</top><width>1752</width><height>8</height>
+					<info>Player.ProgressCache</info>
+					<texturebg/>
+					<midtexture border="4" colordiffuse="59D8C29D">x1/bar.png</midtexture>
+				</control>
+				<control type="progress">
+					<left>0</left><top>0</top><width>1752</width><height>8</height>
+					<info>Player.Progress</info>
+					<texturebg/>
+				</control>
+				<control type="label">
+					<left>0</left><top>18</top><width>400</width><height>36</height>
+					<font>small</font><textcolor>sand</textcolor>
+					<label>$INFO[Player.Time]</label>
+				</control>
+				<control type="label">
+					<right>0</right><top>18</top><width>400</width><height>36</height>
+					<align>right</align><font>small</font><textcolor>sand</textcolor>
+					<label>$INFO[Player.TimeRemaining,-]</label>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- One key and what it does, in the hint row -->
+	<include name="PlayerHint">
+		<param name="key"/>
+		<param name="text"/>
+		<param name="width" default="60"/>
+		<definition>
+			<control type="group">
+				<width>$PARAM[width]</width><height>40</height>
+				<control type="image">
+					<texture border="12" colordiffuse="8CD8C29D">x1/round.png</texture>
+				</control>
+				<control type="image">
+					<left>2</left><top>2</top><right>2</right><bottom>2</bottom>
+					<texture border="11" colordiffuse="FF14110D">x1/round.png</texture>
+				</control>
+				<control type="label">
+					<align>center</align><aligny>center</aligny>
+					<font>tiny</font><textcolor>sand</textcolor>
+					<label>$PARAM[key]</label>
+				</control>
+			</control>
+			<control type="label">
+				<width>auto</width><height>40</height><aligny>center</aligny>
+				<font>small</font><textcolor>sand</textcolor>
+				<label>$PARAM[text]      </label>
+			</control>
+		</definition>
+	</include>
+
+	<!-- A large tile: icon over label, solid gold when focused -->
+	<include name="PlayerTile">
+		<param name="id"/>
+		<param name="icon"/>
+		<param name="label"/>
+		<param name="visible" default="true"/>
+		<param name="click"/>
+		<param name="click2" default="noop"/>
+		<param name="left" default="noop"/>
+		<param name="right" default="noop"/>
+		<definition>
+			<!-- left/right are set per tile: a list of groups doesn't move focus between them. Kodi steps over a hidden one -->
+			<control type="group" id="$PARAM[id]0">
+				<width>225</width><height>165</height>
+				<visible>$PARAM[visible]</visible>
+				<control type="button" id="$PARAM[id]">
+					<width>225</width><height>165</height>
+					<label/>
+					<texturefocus border="16" colordiffuse="accent">x1/round.png</texturefocus>
+					<texturenofocus border="16" colordiffuse="59D8C29D">x1/round.png</texturenofocus>
+					<onclick>$PARAM[click]</onclick>
+					<onclick>$PARAM[click2]</onclick>
+					<onup>Dialog.Close(videoosd)</onup>
+					<onleft>$PARAM[left]</onleft>
+					<onright>$PARAM[right]</onright>
+				</control>
+				<control type="image">
+					<left>2</left><top>2</top><width>221</width><height>161</height>
+					<texture border="15" colordiffuse="FF0F0D0A">x1/round.png</texture>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="image">
+					<left>88</left><top>34</top><width>48</width><height>48</height>
+					<texture colordiffuse="text">x1/icons/$PARAM[icon].png</texture>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="image">
+					<left>88</left><top>34</top><width>48</width><height>48</height>
+					<texture colordiffuse="focus_text">x1/icons/$PARAM[icon].png</texture>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="label">
+					<left>6</left><top>98</top><width>213</width><height>40</height>
+					<align>center</align><font>small</font><textcolor>text</textcolor>
+					<label>$PARAM[label]</label>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="label">
+					<left>6</left><top>98</top><width>213</width><height>40</height>
+					<align>center</align><font>small</font><textcolor>focus_text</textcolor>
+					<label>$PARAM[label]</label>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+			</control>
+		</definition>
 	</include>
 </includes>

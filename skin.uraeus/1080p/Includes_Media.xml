@@ -273,6 +273,10 @@
 	                         row after the first equal to the grouplist height so
 	                         scrolling lands cleanly on one row at a time.
 	-->
+	<include name="BackOnePage">
+		<onback condition="!String.IsEmpty(Window(Home).Property(uraeus.nav)) + [Window.IsActive(1100) | Window.IsActive(1101)]">RunPlugin(plugin://plugin.video.uraeus/?action=back)</onback>
+	</include>
+
 	<include name="Row">
 		<param name="group_id"/>
 		<param name="list_id"/>
@@ -300,6 +304,11 @@
 					<scrolltime tween="cubic" easing="out">260</scrolltime>
 					<onup>$PARAM[up]</onup>
 					<ondown>$PARAM[down]</ondown>
+					<!-- Back: to the menu on Home; one page back among titles and search results (nav.py) -->
+					<onback condition="Window.IsActive(home)">9000</onback>
+					<include>BackOnePage</include>
+					<!-- another tab or search was picked: don't show the old cards under the new names -->
+					<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEmpty(Window(Home).Property(uraeus.swapping)) + Container($PARAM[list_id]).IsUpdating">Conditional</animation>
 					<!-- Uraeus items run as actions; anything else (library, Jellyfin) keeps Kodi's default play/open -->
 					<onclick condition="String.StartsWith(ListItem.FolderPath,plugin://plugin.video.uraeus/)">RunPlugin($ESCINFO[ListItem.FolderPath])</onclick>
 					<include content="$PARAM[layout]">

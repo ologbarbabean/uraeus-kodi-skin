@@ -19,10 +19,17 @@
 			<visible>String.IsEmpty(Window(Home).Property(uraeus.search.n_movie)) + String.IsEmpty(Window(Home).Property(uraeus.search.n_tv)) + !Container(1201).IsUpdating + !Container(1202).IsUpdating</visible>
 		</control>
 		<control type="button" id="9000">
+			<include>BackOnePage</include>
 			<right>208</right><top>72</top><width>720</width>
 			<label>New search</label>
 			<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=search)</onclick>
 			<ondown>11201</ondown>
+		</control>
+		<!-- searching -->
+		<control type="group">
+			<left>1872</left><top>1032</top><width>96</width><height>96</height>
+			<visible>Container(1201).IsUpdating + Container(1202).IsUpdating</visible>
+			<include>BusySpinner</include>
 		</control>
 		<control type="grouplist" id="4000">
 			<left>160</left><top>240</top><right>0</right><bottom>0</bottom>

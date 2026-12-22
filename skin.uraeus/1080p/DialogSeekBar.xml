@@ -1,23 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Shown by Kodi while seeking / paused -->
+<!-- Kodi shows this by itself; here only while paused. Scrubbing has its own screen. -->
 <window>
-	<visible>[Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding] + Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd)</visible>
+	<visible>[Player.Paused | Player.Forwarding | Player.Rewinding] + Window.IsActive(fullscreenvideo) + !Window.IsActive(videoosd) + !Window.IsActive(fullscreeninfo) + String.IsEmpty(Window(Home).Property(uraeus.scrub))</visible>
 	<include>WindowFade</include>
 	<controls>
 		<control type="image">
-			<left>0</left><right>0</right><bottom>0</bottom><height>320</height>
+			<left>0</left><right>0</right><bottom>0</bottom><height>480</height>
 			<texture colordiffuse="shade">x1/grad_down.png</texture>
 		</control>
-		<include>PlayerProgress</include>
-		<control type="label">
-			<left>104</left><top>790</top><width>1400</width><height>56</height>
-			<font>label</font>
-			<label>$VAR[PlayerTitleVar]</label>
-		</control>
-		<control type="label">
-			<right>104</right><top>960</top><width>800</width><height>44</height>
-			<align>right</align><font>small</font><textcolor>text_dim</textcolor>
-			<label>$INFO[Player.SeekOffset]$INFO[Player.PlaySpeed,  ,x]</label>
+		<include>PlayerTitle</include>
+		<include content="PlayerTimeline"/>
+		<control type="image">
+			<centerleft>50%</centerleft><centertop>50%</centertop><width>120</width><height>120</height>
+			<texture colordiffuse="text">x1/icons/pause.png</texture>
+			<visible>Player.Paused</visible>
 		</control>
 	</controls>
 </window>

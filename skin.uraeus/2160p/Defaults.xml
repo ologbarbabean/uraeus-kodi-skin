@@ -70,11 +70,12 @@
 		<focusedcolor>focus_text</focusedcolor>
 		<disabledcolor>text_off</disabledcolor>
 		<textoffsetx>56</textoffsetx>
+		<aligny>center</aligny>
 		<texturefocus border="32" colordiffuse="accent">x2/round.png</texturefocus>
 		<texturenofocus border="32" colordiffuse="panel_hi">x2/round.png</texturenofocus>
 		<texturesliderbar border="8" colordiffuse="44FFFFFF">x2/bar.png</texturesliderbar>
-		<textureslidernib colordiffuse="text">x2/icons/plus.png</textureslidernib>
-		<textureslidernibfocus colordiffuse="focus_text">x2/icons/plus.png</textureslidernibfocus>
+		<textureslidernib colordiffuse="text">x2/bar.png</textureslidernib>
+		<textureslidernibfocus colordiffuse="focus_text">x2/bar.png</textureslidernibfocus>
 		<sliderwidth>600</sliderwidth>
 		<sliderheight>32</sliderheight>
 	</default>
