@@ -88,4 +88,79 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(uraeus.search.person))">$INFO[Window(Home).Property(uraeus.search.query),Starring ,]</value>
 		<value>$INFO[Window(Home).Property(uraeus.search.query),Results for “,”]</value>
 	</variable>
+
+	<!-- Season rail (Uraeus_Seasons.xml): the open episode's text, with "lines" lines of description.
+	     top: where the block starts. y: where the action line starts inside it. -->
+	<include name="SeasonRailText">
+		<param name="lines"/>
+		<param name="top"/>
+		<param name="y"/>
+		<definition>
+			<control type="group">
+				<left>489</left><top>$PARAM[top]</top><width>870</width><height>240</height>
+				<visible>String.IsEqual(ListItem.Property(lines),$PARAM[lines])</visible>
+				<control type="label">
+					<left>0</left><top>0</top><width>855</width><height>49</height>
+					<aligny>center</aligny><scroll>false</scroll>
+					<font>rail_open</font><textcolor>FFF3EBDD</textcolor>
+					<label>$INFO[ListItem.Property(number),,. ]$INFO[ListItem.Label]</label>
+				</control>
+				<control type="label">
+					<left>0</left><top>64</top><width>870</width><height>38</height>
+					<aligny>center</aligny>
+					<font>rail_plot</font><textcolor>FFD8C3A0</textcolor>
+					<label>$INFO[ListItem.Property(plot1)]</label>
+				</control>
+				<control type="label">
+					<left>0</left><top>102</top><width>870</width><height>38</height>
+					<aligny>center</aligny>
+					<font>rail_plot</font><textcolor>FFD8C3A0</textcolor>
+					<label>$INFO[ListItem.Property(plot2)]</label>
+				</control>
+				<control type="label">
+					<left>0</left><top>140</top><width>870</width><height>38</height>
+					<aligny>center</aligny>
+					<font>rail_plot</font><textcolor>FFD8C3A0</textcolor>
+					<label>$INFO[ListItem.Property(plot3)]</label>
+				</control>
+				<control type="image">
+					<left>0</left><top>$PARAM[y]</top><width>24</width><height>34</height>
+					<texture colordiffuse="FFE8C96A">x1/icons/play.png</texture>
+					<aspectratio>keep</aspectratio>
+					<visible>String.IsEmpty(ListItem.Property(soon))</visible>
+				</control>
+				<control type="label">
+					<left>39</left><top>$PARAM[y]</top><width>800</width><height>34</height>
+					<aligny>center</aligny>
+					<font>rail_plot</font><textcolor>FFE8C96A</textcolor>
+					<label>$INFO[ListItem.Property(action)]</label>
+					<visible>String.IsEmpty(ListItem.Property(soon))</visible>
+				</control>
+				<control type="label">
+					<left>0</left><top>$PARAM[y]</top><width>800</width><height>34</height>
+					<aligny>center</aligny>
+					<font>rail_plot</font><textcolor>FFE8C96A</textcolor>
+					<label>$INFO[ListItem.Property(action)]</label>
+					<visible>!String.IsEmpty(ListItem.Property(soon))</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="SeasonRailName">
+		<param name="color"/>
+		<definition>
+			<control type="label">
+				<left>30</left><top>14</top><width>246</width><height>42</height>
+				<aligny>center</aligny>
+				<font>rail_name</font><textcolor>$PARAM[color]</textcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+			<control type="label">
+				<left>30</left><top>60</top><width>246</width><height>32</height>
+				<aligny>center</aligny>
+				<font>rail_small</font><textcolor>FFA89878</textcolor>
+				<label>$INFO[ListItem.Property(summary)]</label>
+			</control>
+		</definition>
+	</include>
 </includes>

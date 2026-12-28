@@ -21,6 +21,13 @@
 		<font><name>large</name><filename>Marcellus-Regular.ttf</filename><size>112</size></font>
 		<font><name>display</name><filename>Marcellus-Regular.ttf</filename><size>112</size></font>
 		<font><name>hero</name><filename>Marcellus-Regular.ttf</filename><size>152</size></font>
+		<!-- Season rail (Uraeus_Seasons.xml): the spec's sizes x 1.5 -->
+		<font><name>rail_title</name><filename>Marcellus-Regular.ttf</filename><size>102</size></font>
+		<font><name>rail_open</name><filename>Marcellus-Regular.ttf</filename><size>78</size></font>
+		<font><name>rail_name</name><filename>Marcellus-Regular.ttf</filename><size>66</size></font>
+		<font><name>rail_plot</name><filename>Marcellus-Regular.ttf</filename><size>54</size></font>
+		<font><name>rail_side</name><filename>Marcellus-Regular.ttf</filename><size>52</size></font>
+		<font><name>rail_small</name><filename>Marcellus-Regular.ttf</filename><size>46</size></font>
 		<font><name>brand</name><filename>CinzelDecorative-Bold.ttf</filename><size>176</size></font>
 		<font><name>clock</name><filename>Marcellus-Regular.ttf</filename><size>68</size></font>
 	</fontset>

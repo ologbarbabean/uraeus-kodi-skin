@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Season rail (plugin.video.uraeus seasonrail.py): pick a season and an episode.
+     Window properties: title, busy. Rail items (60): Label, summary. Episode items (50): Label, thumb, resume
+     point, number, side, action, lines, plot1..3, watched, soon, shift.
+
+     The episode list is a fixedlist: the highlighted row always sits in the 5th place, one row
+     below the visible top (three more places are hidden under the header). "shift" then slides the
+     whole list: up a row for the first episode, down up to three for the last ones, so there is
+     no gap above the first or below the last. The scroll and the slides use the same curve. -->
+<window type="dialog">
+	<defaultcontrol always="true">50</defaultcontrol>
+	<include>WindowFade</include>
+	<controls>
+		<control type="image">
+			<left>0</left><top>0</top><right>0</right><bottom>0</bottom>
+			<texture colordiffuse="FF0B0A08">x1/white.png</texture>
+		</control>
+
+		<control type="fixedlist" id="50">
+			<left>456</left><top>-126</top><width>1380</width><height>1314</height>
+			<orientation>vertical</orientation>
+			<focusposition>4</focusposition>
+			<scrolltime tween="sine" easing="inout">200</scrolltime>
+			<preloaditems>2</preloaditems>
+			<onup>noop</onup><ondown>noop</ondown><onleft>60</onleft><onright>noop</onright>
+			<animation effect="slide" start="0,0" end="0,-108" time="200" tween="sine" easing="inout" condition="String.IsEqual(Container(50).ListItem.Property(shift),-1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,108" time="200" tween="sine" easing="inout" condition="String.IsEqual(Container(50).ListItem.Property(shift),1) | String.IsEqual(Container(50).ListItem.Property(shift),2) | String.IsEqual(Container(50).ListItem.Property(shift),3)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,108" time="200" tween="sine" easing="inout" condition="String.IsEqual(Container(50).ListItem.Property(shift),2) | String.IsEqual(Container(50).ListItem.Property(shift),3)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,108" time="200" tween="sine" easing="inout" condition="String.IsEqual(Container(50).ListItem.Property(shift),3)">Conditional</animation>
+			<itemlayout width="1380" height="108">
+				<control type="label">
+					<left>21</left><top>0</top><width>66</width><height>108</height>
+					<align>right</align><aligny>center</aligny>
+					<font>rail_name</font><textcolor>FFA89878</textcolor>
+					<label>$INFO[ListItem.Property(number)]</label>
+				</control>
+				<control type="label">
+					<left>123</left><top>0</top><width>957</width><height>108</height>
+					<aligny>center</aligny>
+					<font>rail_name</font><textcolor>FFF3EBDD</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Property(watched)) + String.IsEmpty(ListItem.Property(soon))</visible>
+				</control>
+				<control type="label">
+					<left>123</left><top>0</top><width>957</width><height>108</height>
+					<aligny>center</aligny>
+					<font>rail_name</font><textcolor>FFA89878</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!String.IsEmpty(ListItem.Property(watched)) | !String.IsEmpty(ListItem.Property(soon))</visible>
+				</control>
+				<control type="image">
+					<left>1116</left><top>40</top><width>28</width><height>28</height>
+					<texture colordiffuse="FFB89B72">x1/icons/check.png</texture>
+					<visible>!String.IsEmpty(ListItem.Property(watched))</visible>
+				</control>
+				<control type="label">
+					<left>1144</left><top>0</top><width>200</width><height>108</height>
+					<align>right</align><aligny>center</aligny>
+					<font>rail_side</font><textcolor>FFA89878</textcolor>
+					<label>$INFO[ListItem.Property(side)]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="1380" height="294">
+				<control type="image">
+					<left>0</left><top>0</top><width>1380</width><height>294</height>
+					<texture border="16" colordiffuse="FFD4AF37">x1/round.png</texture>
+					<visible>Control.HasFocus(50)</visible>
+				</control>
+				<control type="image">
+					<left>3</left><top>3</top><width>1374</width><height>288</height>
+					<texture border="15" colordiffuse="FF191612">x1/round.png</texture>
+				</control>
+				<control type="image">
+					<left>21</left><top>26</top><width>432</width><height>243</height>
+					<texture colordiffuse="FF26211A">x1/white.png</texture>
+				</control>
+				<control type="image">
+					<left>21</left><top>26</top><width>432</width><height>243</height>
+					<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+					<aspectratio>scale</aspectratio>
+				</control>
+				<control type="progress">
+					<left>21</left><top>261</top><width>432</width><height>8</height>
+					<!-- An empty background would put the bar at its own texture's height, below the still -->
+					<texturebg colordiffuse="00FFFFFF">x1/white.png</texturebg>
+					<midtexture colordiffuse="FFD4AF37">x1/white.png</midtexture>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+				</control>
+				<!-- Rounds the still and the bar, whatever shape the picture is (a mask on it is cropped along with it) -->
+				<control type="image">
+					<left>21</left><top>26</top><width>432</width><height>243</height>
+					<texture colordiffuse="FF191612">x1/corners_land.png</texture>
+				</control>
+				<!-- Title, description and action are centred as one block: one copy per number of lines -->
+				<include content="SeasonRailText"><param name="lines" value="0"/><param name="top" value="98"/><param name="y" value="64"/></include>
+				<include content="SeasonRailText"><param name="lines" value="1"/><param name="top" value="72"/><param name="y" value="117"/></include>
+				<include content="SeasonRailText"><param name="lines" value="2"/><param name="top" value="53"/><param name="y" value="155"/></include>
+				<include content="SeasonRailText"><param name="lines" value="3"/><param name="top" value="34"/><param name="y" value="193"/></include>
+			</focusedlayout>
+		</control>
+
+		<!-- Header: covers the list's hidden places -->
+		<control type="image">
+			<left>0</left><top>0</top><right>0</right><height>198</height>
+			<texture colordiffuse="FF0B0A08">x1/white.png</texture>
+		</control>
+		<control type="label">
+			<left>84</left><top>60</top><width>1752</width><height>66</height>
+			<font>rail_title</font><textcolor>FFF3EBDD</textcolor>
+			<label>$INFO[Window.Property(title)]</label>
+		</control>
+
+		<!-- The last 15% of the list fades out -->
+		<control type="image">
+			<left>456</left><bottom>0</bottom><width>1380</width><height>132</height>
+			<texture colordiffuse="FF0B0A08">x1/grad_down.png</texture>
+		</control>
+
+		<control type="list" id="60">
+			<left>84</left><top>198</top><width>300</width><height>819</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="sine" easing="inout">200</scrolltime>
+			<onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>50</onright>
+			<itemlayout width="300" height="117">
+				<include content="SeasonRailName"><param name="color" value="FFCDBB98"/></include>
+			</itemlayout>
+			<focusedlayout width="300" height="117">
+				<control type="image">
+					<left>0</left><top>0</top><width>300</width><height>108</height>
+					<texture border="16" colordiffuse="FFD4AF37">x1/round.png</texture>
+					<visible>Control.HasFocus(60)</visible>
+				</control>
+				<control type="image">
+					<left>3</left><top>3</top><width>294</width><height>102</height>
+					<texture border="15" colordiffuse="FF191612">x1/round.png</texture>
+				</control>
+				<include content="SeasonRailName"><param name="color" value="FFE8C96A"/></include>
+			</focusedlayout>
+		</control>
+
+		<control type="group">
+			<left>1114</left><top>420</top><width>64</width><height>64</height>
+			<visible>!String.IsEmpty(Window.Property(busy))</visible>
+			<include>BusySpinner</include>
+		</control>
+		<include>TouchBack</include>
+	</controls>
+</window>

@@ -53,6 +53,12 @@
 				<onclick condition="!String.IsEmpty(Window(Home).Property(uraeus.info.n_providers))">SetFocus(1101)</onclick>
 				<onclick condition="String.IsEmpty(Window(Home).Property(uraeus.info.n_providers))">Notification(Uraeus,$INFO[Window(Home).Property(uraeus.info.watch_note)],4000)</onclick>
 			</control>
+			<control type="button" id="9007">
+				<include>BackOnePage</include>
+				<width>auto</width><label>Episodes</label>
+				<onclick>RunPlugin(plugin://plugin.video.uraeus/?action=rail&amp;id=$INFO[Window(Home).Property(uraeus.info.id)])</onclick>
+				<visible>String.IsEqual(Window(Home).Property(uraeus.info.type),tv) + !String.IsEmpty(Window(Home).Property(uraeus.info.n_seasons))</visible>
+			</control>
 			<control type="button" id="9002">
 				<include>BackOnePage</include>
 				<width>auto</width>
@@ -102,7 +108,7 @@
 				<param name="group_id" value="11102"/>
 				<param name="list_id" value="1102"/>
 				<param name="up" value="11101"/>
-				<param name="down" value="11103"/>
+				<param name="down" value="11104"/>
 				<param name="label" value="Seasons"/>
 				<param name="layout" value="PosterLayout"/>
 				<param name="height" value="960"/>
@@ -110,20 +116,9 @@
 				<param name="visible" value="String.IsEqual(Window(Home).Property(uraeus.info.type),tv) + !String.IsEmpty(Window(Home).Property(uraeus.info.n_seasons))"/>
 			</include>
 			<include content="Row">
-				<param name="group_id" value="11103"/>
-				<param name="list_id" value="1103"/>
-				<param name="up" value="11102"/>
-				<param name="down" value="11104"/>
-				<param name="label" value="$INFO[Window(Home).Property(uraeus.info.season),Season ,]"/>
-				<param name="layout" value="LandscapeLayout"/>
-				<param name="height" value="960"/>
-				<param name="content" value="$INFO[Window(Home).Property(uraeus.info.episodes_url)]"/>
-				<param name="visible" value="!String.IsEmpty(Window(Home).Property(uraeus.info.season)) + String.IsEqual(Window(Home).Property(uraeus.info.type),tv)"/>
-			</include>
-			<include content="Row">
 				<param name="group_id" value="11104"/>
 				<param name="list_id" value="1104"/>
-				<param name="up" value="11103"/>
+				<param name="up" value="11102"/>
 				<param name="down" value="11105"/>
 				<param name="label" value="Cast"/>
 				<param name="layout" value="CastLayout"/>
