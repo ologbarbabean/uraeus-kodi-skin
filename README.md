@@ -3,12 +3,13 @@
 `skin.uraeus` is a remote-first, poster-style Kodi skin in gold and black, built for Android TV boxes.
 
 - Layouts: `skin.uraeus/1080p` (edit this one) and `skin.uraeus/2160p` (generated from 1080p).
-- Content rows, title pages and sign-in screens are filled by the companion add-on `plugin.video.uraeus`, which is not part of this repository. Without it the skin loads, but its home rows stay empty.
+- Requires the companion add-on `plugin.video.uraeus`, which is not part of this repository. Kodi may refuse to install the skin without it.
+- The plugin fills the content rows, title pages and sign-in screens. The season rail (seasons and episodes on one screen) and the Episodes button that opens it need it too.
 - Website: https://uraeus.stream
 
 ## Install
 
-Zip the `skin.uraeus` folder and use Kodi's *Add-ons > Install from zip file*.
+With `plugin.video.uraeus` already installed (`skin.uraeus/addon.xml` lists the version it needs), zip the `skin.uraeus` folder and use Kodi's *Add-ons > Install from zip file*.
 
 ## License
 
