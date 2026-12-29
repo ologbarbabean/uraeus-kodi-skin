@@ -18,7 +18,7 @@
 		<summary lang="en_GB">Uraeus skin (working shell)</summary>
 		<description lang="en_GB">A remote-first TV skin powered by TMDb and Trakt through plugin.video.uraeus.</description>
 		<platform>all</platform>
-		<website>https://uraeus.stream</website>
+		<website>https://github.com/ologbarbabean/uraeus-kodi-skin</website>
 		<license>Apache-2.0 (code), SIL OFL 1.1 (fonts: Marcellus, Cinzel Decorative)</license>
 		<assets>
 			<icon>resources/icon.png</icon>
