@@ -1,0 +1,167 @@
+{
+  "_note": "Streaming services Uraeus knows about. 'match' = TMDb watch-provider names (normalised, prefix match). 'android' = app package ids to try in order: Android TV first, then the phone/tablet app. Verify on each box with Settings > My services > Check installed apps. 'color' = tile colour (ARGB). Names are text only; no brand artwork is shipped. 'signup' = where a customer without an account can sign up (shown as text; TV boxes have no browser). 'free' = free with ads (no subscription). 'deeplink' = per-media URL templates that open the title in the app ({q} = url-encoded title, {slug} = title-as-slug, {year}); verified on Android with the phone/tablet app. A wrong slug falls back to the app's home screen.",
+  "services": [
+    {
+      "key": "netflix",
+      "name": "Netflix",
+      "default": true,
+      "match": [
+        "netflix"
+      ],
+      "color": "FF2A1215",
+      "android": [
+        "com.netflix.ninja",
+        "com.netflix.mediaclient"
+      ],
+      "signup": "netflix.com/signup"
+    },
+    {
+      "key": "prime",
+      "name": "Prime Video",
+      "default": false,
+      "match": [
+        "amazonprimevideo",
+        "primevideo"
+      ],
+      "color": "FF0F1E2E",
+      "android": [
+        "com.amazon.amazonvideo.livingroom",
+        "com.amazon.avod.thirdpartyclient"
+      ],
+      "signup": "amazon.com/primevideo"
+    },
+    {
+      "key": "disney",
+      "name": "Disney+",
+      "default": false,
+      "match": [
+        "disneyplus",
+        "disney"
+      ],
+      "color": "FF0E1A3A",
+      "android": [
+        "com.disney.disneyplus"
+      ],
+      "signup": "disneyplus.com"
+    },
+    {
+      "key": "hulu",
+      "name": "Hulu",
+      "default": true,
+      "match": [
+        "hulu"
+      ],
+      "color": "FF0F2A1C",
+      "android": [
+        "com.hulu.livingroomplus",
+        "com.hulu.plus"
+      ],
+      "signup": "hulu.com/start"
+    },
+    {
+      "key": "max",
+      "name": "HBO Max",
+      "default": true,
+      "match": [
+        "hbomax",
+        "max"
+      ],
+      "color": "FF1A1036",
+      "android": [
+        "com.wbd.stream"
+      ],
+      "signup": "max.com"
+    },
+    {
+      "key": "paramount",
+      "name": "Paramount+",
+      "default": true,
+      "match": [
+        "paramountplus",
+        "paramount"
+      ],
+      "color": "FF0B1E40",
+      "android": [
+        "com.cbs.ott",
+        "com.cbs.app"
+      ],
+      "signup": "paramountplus.com"
+    },
+    {
+      "key": "peacock",
+      "name": "Peacock",
+      "default": false,
+      "match": [
+        "peacock"
+      ],
+      "color": "FF1C1C1C",
+      "android": [
+        "com.peacocktv.peacockandroid"
+      ],
+      "signup": "peacocktv.com"
+    },
+    {
+      "key": "appletv",
+      "name": "Apple TV+",
+      "default": false,
+      "match": [
+        "appletvplus",
+        "appletv"
+      ],
+      "color": "FF222222",
+      "android": [
+        "com.apple.atve.androidtv.appletv"
+      ],
+      "signup": "tv.apple.com"
+    },
+    {
+      "key": "youtube",
+      "name": "YouTube",
+      "default": true,
+      "match": [],
+      "color": "FF2A0F0F",
+      "android": [
+        "com.google.android.youtube.tv",
+        "com.google.android.youtube"
+      ],
+      "signup": "youtube.com"
+    },
+    {
+      "key": "tubi",
+      "name": "Tubi",
+      "default": false,
+      "match": [
+        "tubitv",
+        "tubi"
+      ],
+      "color": "FF24103A",
+      "android": [
+        "com.tubitv"
+      ],
+      "signup": "tubitv.com",
+      "free": true,
+      "deeplink": {
+        "movie": "https://tubitv.com/search/{q}",
+        "tv": "https://tubitv.com/search/{q}"
+      }
+    },
+    {
+      "key": "pluto",
+      "name": "Pluto TV",
+      "default": false,
+      "match": [
+        "plutotv"
+      ],
+      "color": "FF1E1E10",
+      "android": [
+        "tv.pluto.android"
+      ],
+      "signup": "pluto.tv",
+      "free": true,
+      "deeplink": {
+        "movie": "https://pluto.tv/us/on-demand/movies/{slug}-{year}-1-1",
+        "tv": "https://pluto.tv/us/shows/{slug}"
+      }
+    }
+  ]
+}

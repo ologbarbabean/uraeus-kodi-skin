@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.uraeus" name="Uraeus" version="0.4.22" provider-name="VOID">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
+	<extension point="xbmc.python.pluginsource" library="default.py">
+		<provides>video</provides>
+	</extension>
+	<extension point="xbmc.service" library="service.py"/>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Uraeus data layer: TMDb catalogue, Trakt sync, app launching</summary>
+		<description lang="en_GB">Feeds the Uraeus skin with rows from TMDb and Trakt, shows where a title is streaming, and opens the matching app. This product uses the TMDB API but is not endorsed or certified by TMDB.</description>
+		<disclaimer lang="en_GB">This product uses the TMDB API but is not endorsed or certified by TMDB. Not affiliated with Trakt or any streaming service.</disclaimer>
+		<platform>all</platform>
+		<website>https://github.com/ologbarbabean/uraeus-kodi-skin</website>
+		<license>Apache-2.0</license>
+		<assets>
+			<icon>resources/media/icon.png</icon>
+		</assets>
+	</extension>
+</addon>

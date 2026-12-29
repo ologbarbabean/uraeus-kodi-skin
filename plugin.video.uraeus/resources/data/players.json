@@ -1,0 +1,9 @@
+{
+  "_note": "Players a customer box may hand Play to: clients for the customer's own media library. Jellyfin is built in. movie/episode: optional plugin:// play links (placeholders as in player.py).",
+  "players": [
+    {"id": "plugin.video.composite_for_plex", "name": "Plex (Composite)"},
+    {"id": "plugin.video.plexkodiconnect", "name": "Plex (PlexKodiConnect)"},
+    {"id": "plugin.video.emby", "name": "Emby"},
+    {"id": "plugin.video.embycon", "name": "Emby (EmbyCon)"}
+  ]
+}

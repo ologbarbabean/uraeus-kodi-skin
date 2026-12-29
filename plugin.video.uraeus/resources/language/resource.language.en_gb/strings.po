@@ -1,0 +1,205 @@
+# Kodi Media Center language file
+# Addon Name: Uraeus
+# Addon id: plugin.video.uraeus
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "My services"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Trakt"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Advanced"
+msgstr ""
+
+msgctxt "#30010"
+msgid "TMDb API key or read access token"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Get one free at themoviedb.org (Settings > API). Commercial use needs a TMDb commercial license."
+msgstr ""
+
+msgctxt "#30012"
+msgid "Region (ISO 3166-1, e.g. US)"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Used for where-to-watch and release info."
+msgstr ""
+
+msgctxt "#30014"
+msgid "Language (e.g. en-US)"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Language for titles, plots and artwork."
+msgstr ""
+
+msgctxt "#30016"
+msgid "Include adult titles"
+msgstr ""
+
+msgctxt "#30017"
+msgid "Artwork quality"
+msgstr ""
+
+msgctxt "#30018"
+msgid "Auto (match the screen)"
+msgstr ""
+
+msgctxt "#30019"
+msgid "Standard (1080p)"
+msgstr ""
+
+msgctxt "#30020"
+msgid "Sign in to Trakt"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Shows a code to enter at trakt.tv/activate."
+msgstr ""
+
+msgctxt "#30022"
+msgid "Sign out of Trakt"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Scrobble library playback to Trakt"
+msgstr ""
+
+msgctxt "#30030"
+msgid "List cache (hours)"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Home refresh interval (minutes)"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Clear cache"
+msgstr ""
+
+msgctxt "#30033"
+msgid "Trakt client ID (developer override)"
+msgstr ""
+
+msgctxt "#30034"
+msgid "Leave empty to use the built-in app credentials."
+msgstr ""
+
+msgctxt "#30035"
+msgid "Trakt client secret (developer override)"
+msgstr ""
+
+msgctxt "#30036"
+msgid "Debug logging"
+msgstr ""
+
+msgctxt "#30040"
+msgid "4K"
+msgstr ""
+
+msgctxt "#30098"
+msgid "Check installed apps"
+msgstr ""
+
+msgctxt "#30099"
+msgid "Shows which of your services are installed on this box."
+msgstr ""
+
+msgctxt "#30100"
+msgid "Netflix"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Prime Video"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Disney+"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Hulu"
+msgstr ""
+
+msgctxt "#30104"
+msgid "HBO Max"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Paramount+"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Peacock"
+msgstr ""
+
+msgctxt "#30107"
+msgid "Apple TV+"
+msgstr ""
+
+msgctxt "#30108"
+msgid "YouTube"
+msgstr ""
+
+msgctxt "#30109"
+msgid "Tubi"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Pluto TV"
+msgstr ""
+
+
+msgctxt "#30130"
+msgid "Your library (Jellyfin)"
+msgstr ""
+
+msgctxt "#30131"
+msgid "Connect a Jellyfin server"
+msgstr ""
+
+msgctxt "#30132"
+msgid "Disconnect Jellyfin"
+msgstr ""
+
+msgctxt "#30133"
+msgid "Scan my Jellyfin library for new files"
+msgstr ""
+
+msgctxt "#30140"
+msgid "Player"
+msgstr ""
+
+msgctxt "#30141"
+msgid "Choose the add-on that plays titles"
+msgstr ""
+
+msgctxt "#30142"
+msgid "Pick the add-on that plays your own library, such as your Plex or Emby client. Uraeus hands Play to it."
+msgstr ""
+
+msgctxt "#30143"
+msgid "Plays with"
+msgstr ""
+
+msgctxt "#30144"
+msgid "Player add-on id"
+msgstr ""
+
+
+
+
